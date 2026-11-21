@@ -1,0 +1,40 @@
+#ifndef CRASH_H
+#define CRASH_H
+
+#include <stdint.h>
+
+/* Les structures sont volontairement compactes (types les plus petits
+ * possibles) car le gros fichier contient des millions de victimes. */
+
+/* Une victime : chaînon de la liste chaînée de victimes d'un véhicule. */
+typedef struct Victim {
+    struct Victim *next;
+    uint16_t birth_year; /* 0 = année de naissance inconnue */
+    uint8_t user_type;    /* 1 conducteur, 2 passager, 3 piéton */
+    uint8_t severity;      /* 1 indemne, 2 tué, 3 blessé grave, 4 blessé léger */
+    uint8_t gender;         /* 1 masculin, 2 féminin, autre = non relevé */
+} Victim;
+
+/* Un véhicule : chaînon de la liste chaînée de véhicules d'un accident. */
+typedef struct Vehicle {
+    struct Vehicle *next;
+    Victim *victims;     /* liste chaînée des victimes de ce véhicule */
+    uint16_t id;          /* vehicle_id */
+    int8_t purpose;        /* type de trajet (-1/0 = non renseigné) */
+    uint8_t has_driver;     /* 1 si purpose provient d'un conducteur */
+} Vehicle;
+
+/* Un accident : nœud de l'AVL.
+ * La clé regroupe l'année et le collision_id : année * 10^8 + collision_id
+ * (ex : 2005, 1  ->  200500000001). */
+typedef struct CrashNode {
+    uint64_t key;
+    struct CrashNode *left;
+    struct CrashNode *right;
+    Vehicle *vehicles;     /* liste chaînée (triée par id) des véhicules */
+    int8_t height;          /* hauteur du sous-arbre, pour l'équilibrage */
+} CrashNode;
+
+#define CRASH_ID_MODULO 100000000ULL   /* collision_id : 8 chiffres max */
+
+#endif
