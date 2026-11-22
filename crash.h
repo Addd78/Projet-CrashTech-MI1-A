@@ -37,4 +37,20 @@ typedef struct CrashNode {
 
 #define CRASH_ID_MODULO 100000000ULL   /* collision_id : 8 chiffres max */
 
+/* Clé <-> (année, collision_id) */
+uint64_t crash_make_key(uint16_t year, uint32_t collision_id);
+uint16_t crash_key_year(uint64_t key);
+uint16_t crash_key_id(uint64_t key);
+
+/* Crée un nœud d'accident vide (quitte le programme si malloc échoue). */
+CrashNode *crash_node_create(uint64_t key);
+
+/* Renvoie le véhicule d'identifiant id dans l'accident, en le créant
+ * (insertion triée par id) s'il n'existe pas encore. *created vaut 1
+ * si le véhicule vient d'être créé, 0 sinon. */
+Vehicle *crash_get_vehicle(CrashNode *crash, uint16_t id, int8_t purpose, int *created);
+
+/* Ajoute une victime à un véhicule (insertion en tête de liste). */
+void vehicle_add_victim(Vehicle *vehicle, uint16_t birth_year, uint8_t user_type, uint8_t severity, uint8_t gender);
+
 #endif
