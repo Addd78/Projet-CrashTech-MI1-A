@@ -53,4 +53,25 @@ Vehicle *crash_get_vehicle(CrashNode *crash, uint16_t id, int8_t purpose, int *c
 /* Ajoute une victime à un véhicule (insertion en tête de liste). */
 void vehicle_add_victim(Vehicle *vehicle, uint16_t birth_year, uint8_t user_type, uint8_t severity, uint8_t gender);
 
+/* Met à jour le trajet (purpose) du véhicule à partir d'une ligne du CSV.
+ * Dans les données, purpose est propre à chaque personne (un passager ou
+ * un piéton peut avoir 0) : le trajet du véhicule est celui de son
+ * conducteur ; à défaut de conducteur, le premier trajet renseigné.
+ * Le résultat ne dépend donc pas de l'ordre des lignes du fichier. */
+void vehicle_update_purpose(Vehicle *vehicle, uint8_t user_type, int8_t purpose);
+
+/* Remet les listes de victimes dans l'ordre de lecture du fichier
+ * (l'insertion en tête les a inversées). Appelée une fois après chargement. */
+void crash_node_finalize(CrashNode *crash);
+
+/* Libère un nœud ainsi que ses véhicules et leurs victimes
+ * (mais pas ses fils : c'est le rôle de l'AVL). */
+void crash_node_free(CrashNode *crash);
+
+/* Libellés lisibles pour l'affichage */
+const char *severity_label(uint8_t severity);
+const char *user_type_label(uint8_t user_type);
+const char *gender_label(uint8_t gender);
+const char *purpose_label(uint8_t purpose);  
+
 #endif
