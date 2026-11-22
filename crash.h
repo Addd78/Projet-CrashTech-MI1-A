@@ -40,7 +40,7 @@ typedef struct CrashNode {
 /* Clé <-> (année, collision_id) */
 uint64_t crash_make_key(uint16_t year, uint32_t collision_id);
 uint16_t crash_key_year(uint64_t key);
-uint16_t crash_key_id(uint64_t key);
+uint32_t crash_key_id(uint64_t key);
 
 /* Crée un nœud d'accident vide (quitte le programme si malloc échoue). */
 CrashNode *crash_node_create(uint64_t key);
@@ -72,6 +72,6 @@ void crash_node_free(CrashNode *crash);
 const char *severity_label(uint8_t severity);
 const char *user_type_label(uint8_t user_type);
 const char *gender_label(uint8_t gender);
-const char *purpose_label(uint8_t purpose);  
+const char *purpose_label(int8_t purpose);  
 
 #endif
