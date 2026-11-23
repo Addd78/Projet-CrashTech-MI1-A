@@ -6,7 +6,6 @@
 _Noreturn void die(const char *f, ...)
 {
     va_list args;
-
     fprintf(stderr, "Erreur : ");
     va_start(args, f);
     vfprintf(stderr, f, args);
