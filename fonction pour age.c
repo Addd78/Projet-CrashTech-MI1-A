@@ -3,21 +3,21 @@
 
 typedef struct Maillonage{
   int age;
-  struct Maillonage $suivant;
+  struct Maillonage *suivant;
 } Maillon;
 
 int calculeage(int anneeaccident,int anneenaissance){
-  int age =0
-  age=anneeaccident-accidentnaissance;
+  int age =0;
+  age=anneeaccident-anneenaissance;
   return age;
 }
 Maillon *rechercherage(Maillon *tete, int agechercher){
   Maillon * recherche =tete;
   while (recherche!=NULL){
-    if(recherche->age==agerecherhcer){
+    if(recherche->age==agechercher){
       return recherche;
     }
     recherche = recherche->suivant;
   }
-  return NULL
+  return NULL;
 }
