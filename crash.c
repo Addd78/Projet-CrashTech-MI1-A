@@ -2,6 +2,7 @@
 #include "crash.h"
 #include "util.h"
 
+/* Clé = année * CRASH_ID + collision_id (et les deux fonctions inverses) */
 uint64_t crash_make_key(uint16_t year, uint32_t collision_id)
 {
     return (uint64_t)year * CRASH_ID + collision_id;
