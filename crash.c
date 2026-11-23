@@ -1,3 +1,16 @@
 #include <stdlib.h>
 #include "crash.h"
 #include "util.h"
+
+uint64_t crash_make_key(uint16_t year, uint32_t collision_id)
+{
+    return (uint64_t)year * CRASH_ID + collision_id;
+}
+uint16_t crash_key_year(uint64_t key)
+{
+    return (uint16_t)(key / CRASH_ID);
+}
+uint32_t crash_key_id(uint64_t key)
+{
+    return (uint32_t)(key % CRASH_ID);
+}
