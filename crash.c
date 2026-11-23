@@ -46,3 +46,21 @@ Vehicle *crash_get_vehicle(CrashNode *crash, uint16_t id, int8_t purpose, int *c
     *created = 1;
     return vehicle;
 }
+/* Inverse la liste des victimes de chaque véhicule pour retrouver l'ordre du fichier */
+void crash_node_finalize(CrashNode *crash)
+{
+    Vehicle *vehicle;
+
+    for (vehicle = crash->vehicles; vehicle != NULL; vehicle = vehicle->next) {
+        Victim *prev = NULL;
+        Victim *cur = vehicle->victims;
+
+        while (cur != NULL) {
+            Victim *next = cur->next;
+            cur->next = prev;
+            prev = cur;
+            cur = next;
+        }
+        vehicle->victims = prev;
+    }
+}
