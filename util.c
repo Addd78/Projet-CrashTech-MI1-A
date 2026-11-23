@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include "util.h"
 
+/* Pour afficher un message d'erreur et quitter */
 _Noreturn void die(const char *f, ...)
 {
     va_list args;
