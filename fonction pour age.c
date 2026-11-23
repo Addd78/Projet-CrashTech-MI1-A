@@ -11,6 +11,8 @@ int calculeage(int anneeaccident,int anneenaissance){
   age=anneeaccident-anneenaissance;
   return age;
 }
+
+
 Maillon *rechercherage(Maillon *tete, int agechercher){
   Maillon * recherche =tete;
   while (recherche!=NULL){
@@ -21,3 +23,30 @@ Maillon *rechercherage(Maillon *tete, int agechercher){
   }
   return NULL;
 }
+
+
+Maillon *ajouterage(Maillon *tete,int age){
+  Maillon *nouveau = malloc(sizeof(Maillon));
+  if(nouveau==NULL){
+    return NULL;
+  }
+  nouveau->age=age;
+  nouveau->suivant=tete;
+  return nouveau;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
