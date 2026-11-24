@@ -116,3 +116,22 @@ const char *purpose_label(uint8_t purpose)
         return (purpose >= 6) ? "autre" : "non renseigné";
     }
 }
+/* Libère l'accident, ses véhicules et leurs victimes */
+void crash_node_free(CrashNode *crash)
+{
+    Vehicle *vehicle = crash->vehicles;
+
+    while (vehicle != NULL) {
+        Vehicle *next_vehicle = vehicle->next;
+        Victim *victim = vehicle->victims;
+
+        while (victim != NULL) {
+            Victim *next_victim = victim->next;
+            free(victim);
+            victim = next_victim;
+        }
+        free(vehicle);
+        vehicle = next_vehicle;
+    }
+    free(crash);
+}
