@@ -64,3 +64,13 @@ void crash_node_finalize(CrashNode *crash)
         vehicle->victims = prev;
     }
 }
+/* Renvoie le label du type d'usager (1 conducteur, 2 passager, 3 piéton) */
+const char *user_type_label(uint8_t user_type)
+{
+    switch (user_type) {
+    case 1: return "Conducteur";
+    case 2: return "Passager";
+    case 3: return "Piéton";
+    default: return "Usager (type non renseigné)";
+    }
+}
