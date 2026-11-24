@@ -15,10 +15,19 @@ uint32_t crash_key_id(uint64_t key)
 {
     return (uint32_t)(key % CRASH_ID);
 }
-
+/* Crée un accident vide, quitte si malloc échoue */
 CrashNode *crash_node_create(uint64_t key)
 {
     CrashNode *node = malloc(sizeof *node);
+    if (node == NULL)
+        die("mémoire insuffisante (création de l'accident %llu)",
+            (unsigned long long)key);
+    node->key = key;
+    node->left = NULL;
+    node->right = NULL;
+    node->vehicles = NULL;
+    node->height = 1;
+    return node;
 }
 
 /* Renvoie le véhicule d'id donné (créé et inséré dans la liste triée s'il n'existe pas) */
