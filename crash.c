@@ -74,3 +74,14 @@ const char *user_type_label(uint8_t user_type)
     default: return "Usager (type non renseigné)";
     }
 }
+/* Renvoie le libellé de la gravité (1 indemne, 2 tué, 3 blessé grave, 4 blessé léger) */
+const char *severity_label(uint8_t severity)
+{
+    switch (severity) {
+    case 1: return "indemne";
+    case 2: return "tué";
+    case 3: return "blessé grave";
+    case 4: return "blessé léger";
+    default: return "gravité non renseignée";
+    }
+}
