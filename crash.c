@@ -94,3 +94,16 @@ const char *severity_label(uint8_t severity)
     default: return "gravité non renseignée";
     }
 }
+/* Renvoie le label du trajet (1 à 5 selon le motif, 6 et plus autre, sinon non renseigné) */
+const char *purpose_label(uint8_t purpose)
+{
+    switch (purpose) {
+    case 1: return "domicile - travail";
+    case 2: return "domicile - école";
+    case 3: return "courses";
+    case 4: return "déplacement professionnel";
+    case 5: return "loisirs";
+    default:
+        return (purpose >= 6) ? "autre" : "non renseigné";
+    }
+}
