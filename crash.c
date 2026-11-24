@@ -74,7 +74,16 @@ const char *user_type_label(uint8_t user_type)
     default: return "Usager (type non renseigné)";
     }
 }
-/* Renvoie le libellé de la gravité (1 indemne, 2 tué, 3 blessé grave, 4 blessé léger) */
+/* Renvoie le label du genre (1 homme, 2 femme, sinon non renseigné) */
+const char *gender_label(uint8_t gender)
+{
+    switch (gender) {
+    case 1: return "homme";
+    case 2: return "femme";
+    default: return "genre non renseigné";
+    }
+}
+/* Renvoie le label de la gravité (1 indemne, 2 tué, 3 blessé grave, 4 blessé léger) */
 const char *severity_label(uint8_t severity)
 {
     switch (severity) {
