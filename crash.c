@@ -87,6 +87,18 @@ void vehicle_add_victim(Vehicle *vehicle, uint16_t birth_year,
     victim->next = vehicle->victims;
     vehicle->victims = victim;
 }
+/* Met à jour le trajet du véhicule : celui du conducteur, sinon le premier renseigné */
+void vehicle_update_purpose(Vehicle *vehicle, uint8_t user_type, int8_t purpose)
+{
+    if (vehicle->has_driver)
+        return;                         /* le conducteur a déjà fixé le trajet */
+    if (user_type == 1) {               /* conducteur : référence du véhicule */
+        vehicle->purpose = purpose;
+        vehicle->has_driver = 1;
+    } else if (vehicle->purpose <= 0 && purpose > 0) {
+        vehicle->purpose = purpose;     /* repli : premier trajet renseigné */
+    }
+}
 /* Renvoie le label du type d'usager (1 conducteur, 2 passager, 3 piéton) */
 const char *user_type_label(uint8_t user_type)
 {
