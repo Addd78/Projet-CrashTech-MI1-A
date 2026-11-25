@@ -72,6 +72,20 @@ void crash_node_finalize(CrashNode *crash)
         }
         vehicle->victims = prev;
     }
+/* Ajoute une victime en tête de la liste du véhicule */
+void vehicle_add_victim(Vehicle *vehicle, uint16_t birth_year,
+                        uint8_t user_type, uint8_t severity, uint8_t gender)
+{
+    Victim *victim = malloc(sizeof *victim);
+
+    if (victim == NULL)
+        die("mémoire insuffisante (création d'une victime)");
+    victim->birth_year = birth_year;
+    victim->user_type = user_type;
+    victim->severity = severity;
+    victim->gender = gender;
+    victim->next = vehicle->victims;
+    vehicle->victims = victim;
 }
 /* Renvoie le label du type d'usager (1 conducteur, 2 passager, 3 piéton) */
 const char *user_type_label(uint8_t user_type)
