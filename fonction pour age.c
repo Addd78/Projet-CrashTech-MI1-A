@@ -3,6 +3,7 @@
 
 typedef struct Maillonage{
   int age;
+  int compteur =[3][3];
   struct Maillonage *suivant;
 } Maillon;
 
