@@ -37,3 +37,20 @@ void crash_data_run(const char *csv_path)
     }
     avl_free(&tree);
 }
+/* Demande un nombre entre min et max (redemandé si invalide), renvoie 0 si l'utilisateur tape 'q' */
+static int ask_number(const char *txt, long min, long max, long *out)
+{
+    char buf[INPUT_LEN];
+    long value;
+
+    for (;;) {
+        printf("%s", txt);
+        if (fgets(buf, sizeof buf, stdin) == NULL || buf[0] == 'q')
+            return 0;
+        if (sscanf(buf, "%ld", &value) == 1 && value >= min && value <= max) {
+            *out = value;
+            return 1;
+        }
+        printf("Saisie invalide : entrez un nombre entre %ld et %ld (q pour quitter).\n", min, max);
+    }
+}
