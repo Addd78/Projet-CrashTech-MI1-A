@@ -4,13 +4,8 @@
 #include "util.h"
 
 /* Pour afficher un message d'erreur et quitter */
-_Noreturn void die(const char *f, ...)
+_Noreturn void die(const char *msg)
 {
-    va_list args;
-    fprintf(stderr, "Erreur : ");
-    va_start(args, f);
-    vfprintf(stderr, f, args);
-    va_end(args);
-    fprintf(stderr, "\n");
+    fprintf(stderr, "Erreur : %s\n", msg);
     exit(EXIT_FAILURE);
 }
