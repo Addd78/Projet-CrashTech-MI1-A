@@ -20,8 +20,7 @@ CrashNode *crash_node_create(uint64_t key)
 {
     CrashNode *node = malloc(sizeof *node);
     if (node == NULL)
-        die("mémoire insuffisante (création de l'accident %llu)",
-            (unsigned long long)key);
+        die("mémoire insuffisante (création d'un accident)");
     node->key = key;
     node->left = NULL;
     node->right = NULL;
@@ -30,17 +29,16 @@ CrashNode *crash_node_create(uint64_t key)
     return node;
 }
 
-/* Renvoie le véhicule d'id donné (créé et inséré dans la liste triée s'il n'existe pas) */
+/* Renvoie le véhicule d'id donné, créé en tête de liste s'il n'existe pas */
 Vehicle *crash_get_vehicle(CrashNode *crash, uint16_t id, int8_t purpose, int *created)
 {
-    Vehicle **link = &crash->vehicles;
     Vehicle *vehicle;
-    while (*link != NULL && (*link)->id < id)
-        link = &(*link)->next;
 
-    if (*link != NULL && (*link)->id == id) {
-        *created = 0;
-        return *link;
+    for (vehicle = crash->vehicles; vehicle != NULL; vehicle = vehicle->next) {
+        if (vehicle->id == id) {
+            *created = 0;
+            return vehicle;
+        }
     }
 
     vehicle = malloc(sizeof *vehicle);
@@ -50,8 +48,8 @@ Vehicle *crash_get_vehicle(CrashNode *crash, uint16_t id, int8_t purpose, int *c
     vehicle->purpose = purpose;
     vehicle->has_driver = 0;
     vehicle->victims = NULL;
-    vehicle->next = *link;
-    *link = vehicle;
+    vehicle->next = crash->vehicles;
+    crash->vehicles = vehicle;
     *created = 1;
     return vehicle;
 }
