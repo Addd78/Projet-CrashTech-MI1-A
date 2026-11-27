@@ -57,19 +57,20 @@ Vehicle *crash_get_vehicle(CrashNode *crash, uint16_t id, int8_t purpose, int *c
 void crash_node_finalize(CrashNode *crash)
 {
     Vehicle *vehicle;
+    Victim *prev, *cur, *next;
 
     for (vehicle = crash->vehicles; vehicle != NULL; vehicle = vehicle->next) {
-        Victim *prev = NULL;
-        Victim *cur = vehicle->victims;
-
+        prev = NULL;
+        cur = vehicle->victims;
         while (cur != NULL) {
-            Victim *next = cur->next;
+            next = cur->next;
             cur->next = prev;
             prev = cur;
             cur = next;
         }
         vehicle->victims = prev;
     }
+}
 /* Ajoute une victime en tête de la liste du véhicule */
 void vehicle_add_victim(Vehicle *vehicle, uint16_t birth_year,
                         uint8_t user_type, uint8_t severity, uint8_t gender)
