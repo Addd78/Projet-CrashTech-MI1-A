@@ -3,7 +3,7 @@
 
 typedef struct Maillonage{
   int age;
-  int compteur =[3][3];
+  int compteur [2][3];
   struct Maillonage *suivant;
 } Maillon;
 
@@ -36,8 +36,26 @@ Maillon *ajouterage(Maillon *tete,int age){
   return nouveau;
 }
 
-
-
+Maillon *mettreAjoure(Maillon* tete, int age, int genre, int user_type){
+  if (user_type < 1 || user_type >3){
+    return NULL;
+  }
+  if (genre < 1 || genre >2){
+    return NULL;
+  }
+Maillon * maillon = rechercherage(tete ,age);
+  if(maillon == NULL){
+    maillon= ajouterage(tete,age);
+    if(maillon==NULL){
+      return NULL;
+    }
+    tete =maillon;
+    maillon->compteur[genre-1][user_type];
+    return tete;
+  }
+   
+    
+}
 
 
 
