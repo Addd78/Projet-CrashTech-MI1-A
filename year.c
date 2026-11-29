@@ -30,7 +30,12 @@ int annee_lu;
 int temp1,temp2,temp3;
 
 while(fgets(ligne,sizeof(ligne),fichier)!=NULL){
-         sscanf(ligne, "%d;%d;%d;%d;%d;%d", &annee_lu,&num_acc,&temp1,&temp2,&temp3,&sever);
+        int resultat=sscanf(ligne, "%d;%d;%d;%d;%d;%d", &annee_lu,&num_acc,&temp1,&temp2,&temp3,&sever);
+
+        if(resultat!=6){
+            printf("le fichier n'a pas lu toutes les donnees");
+            return;
+        }
 
 
 if(annee_lu<2005||annee_lu>2024){
