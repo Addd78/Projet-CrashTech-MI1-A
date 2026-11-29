@@ -37,23 +37,23 @@ while(fgets(ligne,sizeof(ligne),fichier_a_mettre)!=NULL){
 
 if(annee_lu<2005||annee_lu>2024){
     printf("année non traité dans ces stats");
-    return -1;
+    return ;
 }
 
 
-i=annee_lu-ANNEE_DEBUT;
+int i=annee_lu-ANNEE_DEBUT;
 
 if(sever==1){
          nombre[i].severite.indemne++;
            }
-           if(sevr==2){
+           if(sever==2){
               nombre[i].severite.mort++; 
            }
            if(sever==3){
                nombre[i].severite.blesse_grave++;
            }
            if(sever==4){
-               nombre[i].severite.blesse_grave++;
+               nombre[i].severite.blesse_leger++;
            }
 
     if(nombre[i].nb_accident<num_acc){
@@ -75,7 +75,7 @@ int main() {
         return 1;
     }
 
-    import_annee(fichier);
+    import_annee(fichier,nombre);
 
     fclose(fichier);
 
