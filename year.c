@@ -2,7 +2,6 @@
 
 #define ANNEE_DEBUT 2005
 
-FILE*fichier
 
 
 
@@ -21,9 +20,8 @@ typedef struct {
     severite SEVERITE;
 } stat_year;
 
-void import_anne(FILE*fichier,stat_year nombre[20]){
+void import_annee(FILE*fichier,stat_year nombre[20]){
 
-stat_year nombre[20]={0};
 
 char ligne[900];
 int annee_lu;
@@ -31,7 +29,7 @@ int annee_lu;
     int sever;
 int temp1,temp2,temp3;
 
-while(fgets(ligne,sizeof(ligne),fichier_a_mettre)!=NULL){
+while(fgets(ligne,sizeof(ligne),fichier)!=NULL){
          sscanf(ligne, "%d;%d;%d;%d;%d;%d", &annee_lu,&num_acc,&temp1,&temp2,&temp3,&sever);
 
 
@@ -44,16 +42,16 @@ if(annee_lu<2005||annee_lu>2024){
 int i=annee_lu-ANNEE_DEBUT;
 
 if(sever==1){
-         nombre[i].severite.indemne++;
+         nombre[i].SEVERITE.indemne++;
            }
            if(sever==2){
-              nombre[i].severite.mort++; 
+              nombre[i].SEVERITE.mort++; 
            }
            if(sever==3){
-               nombre[i].severite.blesse_grave++;
+               nombre[i].SEVERITE.blesse_grave++;
            }
            if(sever==4){
-               nombre[i].severite.blesse_leger++;
+               nombre[i].SEVERITE.blesse_leger++;
            }
 
     if(nombre[i].nb_accident<num_acc){
@@ -67,6 +65,7 @@ if(sever==1){
 
 int main() {
 
+    stat_year nombre[20]={0};
     
     FILE *fichier = fopen("data.csv", "r");
 
