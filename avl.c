@@ -74,3 +74,9 @@ static CrashNode *insert_rec(CrashNode *root, CrashNode *node)
         root->right = insert_rec(root->right, node);
     return rebalance(root);
 }
+/* Crée un arbre vide */
+void avl_init(CrashTree *tree)
+{
+    tree->root = NULL;
+    tree->count = 0;
+}
