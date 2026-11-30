@@ -30,3 +30,14 @@ static CrashNode *rotate_right(CrashNode *y)
     update_height(x);
     return x;
 }
+/* Rotation à gauche autour de x, renvoie la nouvelle racine */
+static CrashNode *rotate_left(CrashNode *x)
+{
+    CrashNode *y = x->right;
+
+    x->right = y->left;
+    y->left = x;
+    update_height(x);
+    update_height(y);
+    return y;
+}
