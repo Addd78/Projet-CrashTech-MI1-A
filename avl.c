@@ -19,3 +19,14 @@ static void update_height(CrashNode *node)
     else
         node->height = hr + 1;
 }
+/* Rotation à droite autour de y, renvoie la nouvelle racine */
+static CrashNode *rotate_right(CrashNode *y)
+{
+    CrashNode *x = y->left;
+
+    y->left = x->right;
+    x->right = y;
+    update_height(y);
+    update_height(x);
+    return x;
+}
