@@ -41,3 +41,25 @@ static CrashNode *rotate_left(CrashNode *x)
     update_height(y);
     return y;
 }
+/* Rééquilibre le nœud si besoin, renvoie la nouvelle racine du sous-arbre */
+static CrashNode *rebalance(CrashNode *node)
+{
+    int balance;
+
+    update_height(node);
+    balance = height(node->left) - height(node->right);
+
+    /* trop lourd à gauche */
+    if (balance > 1) {
+        if (height(node->left->left) < height(node->left->right))
+            node->left = rotate_left(node->left);
+        return rotate_right(node);
+    }
+    /* trop lourd à droite */
+    if (balance < -1) {
+        if (height(node->right->right) < height(node->right->left))
+            node->right = rotate_right(node->right);
+        return rotate_left(node);
+    }
+    return node;
+}
