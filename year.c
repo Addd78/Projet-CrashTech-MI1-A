@@ -29,6 +29,13 @@ int annee_lu;
     int sever;
 int temp1,temp2,temp3;
 
+    fgets(ligne,sizeof(ligne),fichier);
+    
+if(fgets(ligne,sizeof(ligne),fichier)==NULL){
+printf("lecture impossible du fichier");
+    return ;
+}
+    
 while(fgets(ligne,sizeof(ligne),fichier)!=NULL){
         int resultat=sscanf(ligne, "%d;%d;%d;%d;%d;%d", &annee_lu,&num_acc,&temp1,&temp2,&temp3,&sever);
 
