@@ -63,3 +63,14 @@ static CrashNode *rebalance(CrashNode *node)
     }
     return node;
 }
+/* Met le nœud dans le sous-arbre, renvoie la nouvelle racine */
+static CrashNode *insert_rec(CrashNode *root, CrashNode *node)
+{
+    if (root == NULL)
+        return node;
+    if (node->key < root->key)
+        root->left = insert_rec(root->left, node);
+    else
+        root->right = insert_rec(root->right, node);
+    return rebalance(root);
+}
