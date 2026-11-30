@@ -50,7 +50,7 @@ Maillon * maillon = rechercherage(tete ,age);
       return NULL;
     }
     tete =maillon;
-    maillon->compteur[genre-1][user_type];
+    maillon->compteur[genre-1][user_type-1];
     return tete;
   }
    
