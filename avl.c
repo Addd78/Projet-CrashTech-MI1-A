@@ -80,3 +80,18 @@ void avl_init(CrashTree *tree)
     tree->root = NULL;
     tree->count = 0;
 }
+/* Cherche l'accident avec cette clé, renvoie NULL s'il existe pas */
+CrashNode *avl_find(CrashTree *tree, long long key)
+{
+    CrashNode *cur = tree->root;
+
+    while (cur != NULL) {
+        if (key == cur->key)
+            return cur;
+        if (key < cur->key)
+            cur = cur->left;
+        else
+            cur = cur->right;
+    }
+    return NULL;
+}
