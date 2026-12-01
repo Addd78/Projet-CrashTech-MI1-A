@@ -148,3 +148,10 @@ static void free_rec(CrashNode *node)
     free_rec(node->right);
     crash_node_free(node);
 }
+/* Libère tout l'arbre et le remet à vide */
+void avl_free(CrashTree *tree)
+{
+    free_rec(tree->root);
+    tree->root = NULL;
+    tree->count = 0;
+}
