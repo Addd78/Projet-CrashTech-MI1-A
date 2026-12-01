@@ -95,3 +95,9 @@ CrashNode *avl_find(CrashTree *tree, long long key)
     }
     return NULL;
 }
+/* Ajoute un accident (qui doit pas déjà être dans l'arbre) */
+void avl_insert(CrashTree *tree, CrashNode *node)
+{
+    tree->root = insert_rec(tree->root, node);
+    tree->count++;
+}
