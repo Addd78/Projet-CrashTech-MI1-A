@@ -101,3 +101,8 @@ void avl_insert(CrashTree *tree, CrashNode *node)
     tree->root = insert_rec(tree->root, node);
     tree->count++;
 }
+/* Hauteur de l'arbre */
+int avl_height(CrashTree *tree)
+{
+    return height(tree->root);
+}
