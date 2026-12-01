@@ -106,3 +106,26 @@ int avl_height(CrashTree *tree)
 {
     return height(tree->root);
 }
+/* Vérifie un sous-arbre (parcours infixe), renvoie sa hauteur ou -1 s'il est pas valide */
+static int check_rec(CrashNode *node, long long *last_key, int *count)
+{
+    int hl, hr, h;
+
+    if (node == NULL)
+        return 0;
+    hl = check_rec(node->left, last_key, count);
+    if (hl == -1 || node->key <= *last_key)
+        return -1;
+    *last_key = node->key;
+    (*count)++;
+    hr = check_rec(node->right, last_key, count);
+    if (hr == -1 || hl - hr > 1 || hr - hl > 1)
+        return -1;
+    if (hl > hr)
+        h = hl + 1;
+    else
+        h = hr + 1;
+    if (node->height != h)
+        return -1;
+    return h;
+}
