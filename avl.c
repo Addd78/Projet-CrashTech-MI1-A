@@ -129,3 +129,13 @@ static int check_rec(CrashNode *node, long long *last_key, int *count)
         return -1;
     return h;
 }
+/* Renvoie 1 si c'est bien un AVL valide, 0 sinon */
+int avl_check(CrashTree *tree)
+{
+    long long last_key = -1;
+    int count = 0;
+
+    if (check_rec(tree->root, &last_key, &count) == -1)
+        return 0;
+    return count == tree->count;
+}
