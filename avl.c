@@ -139,3 +139,12 @@ int avl_check(CrashTree *tree)
         return 0;
     return count == tree->count;
 }
+/* Libère tous les nœuds d'un sous-arbre */
+static void free_rec(CrashNode *node)
+{
+    if (node == NULL)
+        return;
+    free_rec(node->left);
+    free_rec(node->right);
+    crash_node_free(node);
+}
