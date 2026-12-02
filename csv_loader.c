@@ -15,3 +15,8 @@
 #define COL_GENDER 6
 #define COL_BIRTH_YEAR 7
 #define COL_PURPOSE 8
+/* nom et bornes de chaque colonne, pour vérifier les valeurs */
+static const char *col_name[NB_COLUMNS] = {
+    "year", "collision_id", "vehicle_id", "location", "user_type",
+    "severity", "gender", "birth_year", "purpose"
+};
