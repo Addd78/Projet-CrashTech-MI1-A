@@ -20,3 +20,5 @@ static const char *col_name[NB_COLUMNS] = {
     "year", "collision_id", "vehicle_id", "location", "user_type",
     "severity", "gender", "birth_year", "purpose"
 };
+static const long col_min[NB_COLUMNS] = { 1, 0, 0, -32768, 0, 0, 0, 0, -128 };
+static const long col_max[NB_COLUMNS] = { 9999, 99999999, 65535, 32767, 255, 255, 255, 65535, 127 };
