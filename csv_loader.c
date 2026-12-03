@@ -54,3 +54,23 @@ static int read_field(const char *line, int *pos, long *value, int is_last)
     *pos = i;
     return 0;
 }
+/* Découpe une ligne en 9 nombres et arrête tout si une valeur est pas bonne */
+static void parse_row(const char *line, long fields[], const char *path, int line_number)
+{
+    int pos = 0;
+    int i;
+
+    for (i = 0; i < NB_COLUMNS; i++) {
+        if (read_field(line, &pos, &fields[i], i == NB_COLUMNS - 1) != 0) {
+            fprintf(stderr, "Erreur : %s, ligne %d : colonne %d (%s) vide ou invalide.\n"
+                    "  Ligne lue : \"%s\"\n", path, line_number, i + 1, col_name[i], line);
+            exit(EXIT_FAILURE);
+        }
+        if (fields[i] < col_min[i] || fields[i] > col_max[i]) {
+            fprintf(stderr, "Erreur : %s, ligne %d : colonne %d (%s) hors limites "
+                    "(%ld, attendu entre %ld et %ld).\n", path, line_number, i + 1,
+                    col_name[i], fields[i], col_min[i], col_max[i]);
+            exit(EXIT_FAILURE);
+        }
+    }
+}
