@@ -22,3 +22,35 @@ static const char *col_name[NB_COLUMNS] = {
 };
 static const long col_min[NB_COLUMNS] = { 1, 0, 0, -32768, 0, 0, 0, 0, -128 };
 static const long col_max[NB_COLUMNS] = { 9999, 99999999, 65535, 32767, 255, 255, 255, 65535, 127 };
+/* Lit un nombre dans line à partir de *pos, renvoie 0 si le champ est bon, -1 sinon */
+static int read_field(const char *line, int *pos, long *value, int is_last)
+{
+    int i = *pos;
+    int sign = 1;
+    int nb_digits = 0;
+    long result = 0;
+
+    if (line[i] == '-') {
+        sign = -1;
+        i++;
+    }
+    while (line[i] >= '0' && line[i] <= '9') {
+        result = result * 10 + (line[i] - '0');
+        if (result > 999999999)
+            return -1;
+        nb_digits++;
+        i++;
+    }
+    if (nb_digits == 0)
+        return -1;
+    if (is_last && line[i] != '\0')
+        return -1;
+    if (!is_last) {
+        if (line[i] != ';')
+            return -1;
+        i++;
+    }
+    *value = sign * result;
+    *pos = i;
+    return 0;
+}
