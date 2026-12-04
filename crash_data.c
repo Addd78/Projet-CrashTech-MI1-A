@@ -3,12 +3,12 @@
 #include "crash_data.h"
 #include "csv_loader.h"
 
-#define INPUT_SIZE 64     /* taille max de ce que l'utilisateur peut taper */
+#define INPUT_SIZE 64
 /* Pose la question jusqu'à avoir un nombre entre min et max, et le range dans *result.*/
 static int ask_number(const char *question, long min, long max, long *result)
 {
-    char text[INPUT_SIZE];   /* ce que l'utilisateur a tapé */
-    char extra_char;         /* sert juste à repérer du texte après le nombre */
+    char text[INPUT_SIZE];
+    char extra_char;
     long number;
     int nb_read;
 
