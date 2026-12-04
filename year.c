@@ -29,9 +29,9 @@ int annee_lu;
     int sever;
 int temp1,temp2,temp3;
 
-    fgets(ligne,sizeof(ligne),fichier);
+  
     
-if(fgets(ligne,sizeof(ligne),fichier)==NULL){
+if(fgets(ligne,sizeof(ligne),fichier)==NULL){        //lit l'entete et verifie si ce n'est pas vide 
 printf("lecture impossible du fichier");
     return ;
 }
@@ -39,19 +39,19 @@ printf("lecture impossible du fichier");
 while(fgets(ligne,sizeof(ligne),fichier)!=NULL){
         int resultat=sscanf(ligne, "%d;%d;%d;%d;%d;%d", &annee_lu,&num_acc,&temp1,&temp2,&temp3,&sever);
 
-        if(resultat!=6){
+        if(resultat!=6){                                                //verifie si il n'y a pas au moins une donnée manquante
             printf("le fichier n'a pas lu toutes les donnees");
             return;
         }
 
 
-if(annee_lu<2005||annee_lu>2024){
+if(annee_lu<2005||annee_lu>2024){                    //verifie si l'année recherchée est bien dans l'interval demandé
     printf("année non traité dans ces stats");
     return ;
 }
 
 
-int i=annee_lu-ANNEE_DEBUT;
+int i=annee_lu-ANNEE_DEBUT;        //calcul pour mettre l'année recherché dans le tableau
 
 if(sever==1){
          nombre[i].SEVERITE.indemne++;
@@ -73,6 +73,18 @@ if(sever==1){
 
     }
 }
+
+void afficher_annee(int annee_choisi,stat_year nombre[20]){
+    printf("choisir une année a rechercher");
+    scanf("%d",&annee_choisi);
+    
+    int i=annee_choisi-ANNEE_DEBUT;                
+    
+      printf("année demandé:\n numero d'accidents:%d \n etat victime: ",nombre[i].nb_accident);
+
+
+}
+    
 
 
 int main() {
