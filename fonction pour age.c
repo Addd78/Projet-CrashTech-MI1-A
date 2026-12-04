@@ -55,6 +55,46 @@ Maillon * maillon = rechercherage(tete ,age);
   return tete;   
 }
 
+
+
+Maillon *remplirListeAges(FILE *fichier)
+{
+    Maillon *tete = NULL;
+    char ligne[256];
+    int nbValeurs;
+    // Passer la première ligne, qui contient les noms des colonnes
+    fgets(ligne, sizeof(ligne), fichier);
+
+    while (fgets(ligne, sizeof(ligne), fichier) != NULL) {
+        int anneeAccident, typeUsager, genre, anneeNaissance;
+
+        nbValeurs = sscanf(ligne, "%d;%*d;%*d;%*d;%d;%*d;%d;%d", &anneeAccident, &typeUsager ,&genre, &anneeNaissance);
+
+        if (nbValeurs != 4) {
+            printf("Erreur lecture d'une ligne.\n");
+            return NULL;
+        }
+
+        if (genre == 1 || genre == 2) {
+            int age = calculeage(anneeAccident, anneeNaissance);
+            Maillon *resultat = mettreAjoure(tete, age, genre, typeUsager);
+
+            if (resultat == NULL) {
+                printf("Impossible d'enregistrer une personne.\n");
+                return NULL;
+            }
+
+            tete = resultat;
+        }
+    }
+
+    return tete;
+}
+  
+
+
+
+
 int compterPourAge(Maillon *maillon, int filtreGenre, int filtreType)
 {
     int nombre = 0;
