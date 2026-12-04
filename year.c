@@ -74,7 +74,9 @@ if(sever==1){
     }
 }
 
-void afficher_annee(int annee_choisi,stat_year nombre[20]){
+void afficher_annee(stat_year nombre[20]){
+
+    int annee_choisi;
     printf("choisir une année a rechercher");
    if (scanf("%d",&annee_choisi)!=1){
        printf("l'année choisi n'a pas pu etre lu correctement ");
@@ -88,8 +90,10 @@ void afficher_annee(int annee_choisi,stat_year nombre[20]){
     
     int i=annee_choisi-ANNEE_DEBUT;                
     
-      printf("année demandé:\n numero d'accidents:%d \n etat victime: ",nombre[i].nb_accident);
+      printf("année demandé:%d\n numero d'accidents:%d \n etat victime: "annee_choisi,nombre[i].nb_accident);
 
+    printf("nombre blessé grave:%d/n nombre blessé leger:%d/n nombre mort:%d/n nombre indemne:%d"nombre[i].SEVERITE.blesse_grave,nombre[i].SEVERITE.blesse_leger,nombre[i].SEVERITE.mort,nombre[i].SEVERITE.indemne);
+    
 
 }
     
