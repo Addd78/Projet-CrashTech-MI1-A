@@ -112,6 +112,8 @@ int main() {
 
     import_annee(fichier,nombre);
 
+    afficher_annee( nombre );
+
     fclose(fichier);
 
     return 0;
