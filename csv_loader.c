@@ -74,3 +74,19 @@ static void parse_row(const char *line, long fields[], const char *path, int lin
         }
     }
 }
+/* Vérifie l'en-tête : 9 colonnes séparées par des ';' et la première c'est "year" */
+static void check_header(const char *line, const char *path)
+{
+    int separators = 0;
+    int i;
+
+    for (i = 0; line[i] != '\0'; i++) {
+        if (line[i] == ';')
+            separators++;
+    }
+    if (separators != NB_COLUMNS - 1 || strncmp(line, "year;", 5) != 0) {
+        fprintf(stderr, "Erreur : %s : en-tête invalide (attendu %d colonnes séparées "
+                "par ';', la première étant \"year\").\n", path, NB_COLUMNS);
+        exit(EXIT_FAILURE);
+    }
+}
