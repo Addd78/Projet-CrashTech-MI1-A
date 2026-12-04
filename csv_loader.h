@@ -3,11 +3,7 @@
 
 #include "avl.h"
 
-typedef struct {
-    int rows;
-    int vehicles;
-} LoadStats;
-
-void csv_load(const char *path, CrashTree *tree, LoadStats *stats);
+/* Lit le fichier CSV et met tous les accidents dans l'arbre.*/
+void csv_load(const char *path, CrashTree *tree);
 
 #endif
