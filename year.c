@@ -76,7 +76,10 @@ if(sever==1){
 
 void afficher_annee(int annee_choisi,stat_year nombre[20]){
     printf("choisir une année a rechercher");
-    scanf("%d",&annee_choisi);
+   if (scanf("%d",&annee_choisi)!=1){
+       printf("l'année choisi n'a pas pu etre lu correctement ");
+        return ; }
+       
 
     if(annee_choisi<2005||annee_choisi>2024){                    //verifie si l'année recherchée est bien dans l'interval demandé
     printf("année non traité dans ces stats");
