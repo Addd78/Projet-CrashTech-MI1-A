@@ -101,12 +101,55 @@ void afficherPourcentages(Maillon *tete, int filtreGenre, int filtreType){
         pourcentage = 100.0f * nombre / total;
 
         printf("%d ans : %.2f % \n", courant->age, pourcentage);
+        // faire une fonction affichage ici pour que j'ai une piramyde
         courant = courant->suivant;
     }
 }
 
 
 
+
+int main(void){
+    FILE *fichier = fopen("cy_crash_tech_small2_shuffled.txt", "r"); // a mettre en parramettre 
+
+    if (fichier == NULL) {
+        printf("Impossible d'ouvrir le fichier.\n");
+        return 1;
+    }
+
+    Maillon *tete = remplirListeAges(fichier);
+    fclose(fichier);
+
+    if (tete == NULL) {
+        printf("Aucune donnee chargee.\n");
+        return 1;
+    }
+    int a, b;
+
+    printf("Genre: 0 = tous, 1 = hommes, 2 = femmes\n");
+    scanf("%d", &a);
+    if (a < 0 || a > 2) {
+        printf("mauvais choix\n");
+        return 1;
+    }
+
+    printf("Type: 0 = tous, 1 = conducteur, 2 = passager, 3 = pieton\n");
+    scanf("%d", &b);
+    if ( b < 0 || b > 3) {
+        printf("mauvais choix\n");
+        return 1;
+    }
+
+    afficherPourcentages(tete, a, b);
+
+    while (tete != NULL) {
+        Maillon *suivant = tete->suivant;
+        free(tete);
+        tete = suivant;
+    }
+
+    return 0;
+}
 
 
 
