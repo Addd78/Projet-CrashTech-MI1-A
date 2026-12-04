@@ -90,3 +90,24 @@ static void check_header(const char *line, const char *path)
         exit(EXIT_FAILURE);
     }
 }
+/* Range une ligne du fichier dans l'arbre : l'accident, puis le véhicule, puis la victime */
+static void add_row(CrashTree *tree, LoadStats *stats, long f[])
+{
+    long long key = crash_make_key((int)f[COL_YEAR], f[COL_COLLISION]);
+    CrashNode *crash = avl_find(tree, key);
+    Vehicle *vehicle;
+
+    if (crash == NULL) {
+        crash = crash_node_create(key);
+        avl_insert(tree, crash);
+    }
+    vehicle = crash_find_vehicle(crash, (int)f[COL_VEHICLE]);
+    if (vehicle == NULL) {
+        vehicle = crash_add_vehicle(crash, (int)f[COL_VEHICLE], (int)f[COL_PURPOSE]);
+        stats->vehicles++;
+    }
+    vehicle_update_purpose(vehicle, (int)f[COL_USER_TYPE], (int)f[COL_PURPOSE]);
+    vehicle_add_victim(vehicle, (int)f[COL_BIRTH_YEAR], (int)f[COL_USER_TYPE],
+                       (int)f[COL_SEVERITY], (int)f[COL_GENDER]);
+    stats->rows++;
+}
