@@ -150,7 +150,7 @@ void afficherPourcentages(Maillon *tete, int filtreGenre, int filtreType){
 
 
 int main(void){
-    FILE *fichier = fopen("cy_crash_tech_small2_shuffled.txt", "r"); // a mettre en parramettre 
+    FILE *fichier = fopen("cy_crash_tech_small2_shuffled.csv", "r"); // a mettre en parramettre 
 
     if (fichier == NULL) {
         printf("Impossible d'ouvrir le fichier.\n");
