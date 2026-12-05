@@ -4,7 +4,6 @@ SRC     = main.c crash_data.c csv_loader.c avl.c crash.c util.c
 OBJ     = $(SRC:.c=.o)
 LIBOBJ  = $(filter-out main.o,$(OBJ))
 
-# Windows (MinGW) : programmes en .exe et commandes de cmd
 ifeq ($(OS),Windows_NT)
     SHELL  := cmd.exe
     EXE    = .exe
@@ -27,7 +26,6 @@ $(TARGET): $(OBJ)
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
-# Test de cohérence de l'AVL sur les petits jeux de données
 $(TEST): tests/check_tree.c $(LIBOBJ)
 	$(CC) $(CFLAGS) -o $@ $^
 
