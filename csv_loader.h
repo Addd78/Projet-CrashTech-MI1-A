@@ -3,7 +3,6 @@
 
 #include "avl.h"
 
-/* Lit le fichier CSV et met tous les accidents dans l'arbre.*/
-void csv_load(const char *path, CrashTree *tree);
+void charger_csv(const char *chemin, ArbreAccidents *arbre);
 
 #endif
