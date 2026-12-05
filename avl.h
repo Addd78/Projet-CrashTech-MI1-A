@@ -3,16 +3,16 @@
 
 #include "crash.h"
 
-/* L'arbre AVL des accidents (rangés par clé) */
 typedef struct {
-    CrashNode *root;
-    int count;
-} CrashTree;
-void avl_init(CrashTree *tree);
-CrashNode *avl_find(CrashTree *tree, long long key);
-void avl_insert(CrashTree *tree, CrashNode *node);
-int avl_height(CrashTree *tree);
-int avl_check(CrashTree *tree);
-void avl_free(CrashTree *tree);
+    Accident *racine;
+    int nombre;
+} ArbreAccidents;
+
+void initialiser_arbre(ArbreAccidents *arbre);
+Accident *chercher_accident(ArbreAccidents *arbre, long long cle);
+void inserer_accident(ArbreAccidents *arbre, Accident *accident);
+int hauteur_arbre(ArbreAccidents *arbre);
+int verifier_arbre(ArbreAccidents *arbre);
+void liberer_arbre(ArbreAccidents *arbre);
 
 #endif
