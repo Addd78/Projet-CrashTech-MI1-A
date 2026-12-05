@@ -141,7 +141,7 @@ void afficherPourcentages(Maillon *tete, int filtreGenre, int filtreType){
           int nombre = compterPourAge(courant, filtreGenre, filtreType);
           pourcentage = 100.0f * nombre / total;
 
-          printf("3%d ans : %6.2f %% \n", courant->age, pourcentage);
+          printf("%3d ans : %6.2f %% \n", courant->age, pourcentage);
           printf("\n");
           // faire une fonction affichage ici pour que j'ai une piramyde
           courant = courant->suivant;
