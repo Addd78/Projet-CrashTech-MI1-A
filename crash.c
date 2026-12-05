@@ -2,142 +2,154 @@
 #include "crash.h"
 #include "util.h"
 
-/* Calcule la clé d'un accident à partir de son année et de son identifiant. */
-long long crash_make_key(int year, long collision_id)
+// fabrique la cle d'un accident : 2005 et 1 donnent 200500000001
+long long creer_cle(int annee, long id_collision)
 {
-    return year * CRASH_ID + collision_id;
+    return annee * FACTEUR_CLE + id_collision;
 }
 
-/* Retrouve l'année à partir de la clé. */
-int crash_key_year(long long key)
+// retrouve l'annee dans la cle (on enleve les 8 derniers chiffres)
+int annee_de_cle(long long cle)
 {
-    return (int)(key / CRASH_ID);
+    return (int)(cle / FACTEUR_CLE);
 }
 
-/* Retrouve l'identifiant de l'accident à partir de la clé. */
-long crash_key_id(long long key)
+// retrouve l'id de l'accident dans la cle (on garde les 8 derniers chiffres)
+long id_de_cle(long long cle)
 {
-    return (long)(key % CRASH_ID);
+    return (long)(cle % FACTEUR_CLE);
 }
 
-/* Crée un accident vide avec la clé donnée. */
-CrashNode *crash_node_create(long long key)
+// cree un accident vide avec cette cle
+Accident *creer_accident(long long cle)
 {
-    CrashNode *node = malloc(sizeof(CrashNode));
+    Accident *accident = malloc(sizeof(Accident));
 
-    if (node == NULL)
-        die("mémoire insuffisante (création d'un accident)");
-    node->key = key;
-    node->height = 1;
-    node->vehicles = NULL;
-    node->left = NULL;
-    node->right = NULL;
-    return node;
+    if (accident == NULL) {
+        erreur("memoire insuffisante (creation d'un accident)");
+    }
+    accident->cle = cle;
+    accident->hauteur = 1;
+    accident->vehicules = NULL;
+    accident->gauche = NULL;
+    accident->droite = NULL;
+    return accident;
 }
 
-/* Cherche le véhicule d'identifiant id dans l'accident et renvoie NULL s'il n'existe pas. */
-Vehicle *crash_find_vehicle(CrashNode *crash, int id)
+// libere toutes les victimes d'une liste
+static void liberer_victimes(Victime *victime)
 {
-    Vehicle *cur = crash->vehicles;
+    Victime *suivante;
 
-    while (cur != NULL) {
-        if (cur->id == id)
-            return cur;
-        cur = cur->next;
+    while (victime != NULL) {
+        suivante = victime->suivante;
+        free(victime);
+        victime = suivante;
+    }
+}
+
+// libere l'accident avec ses vehicules et leurs victimes
+void liberer_accident(Accident *accident)
+{
+    Vehicule *vehicule = accident->vehicules;
+    Vehicule *suivant;
+
+    while (vehicule != NULL) {
+        suivant = vehicule->suivant;
+        liberer_victimes(vehicule->victimes);
+        free(vehicule);
+        vehicule = suivant;
+    }
+    free(accident);
+}
+
+// cherche le vehicule qui a cet id, renvoie NULL s'il n'existe pas
+Vehicule *chercher_vehicule(Accident *accident, int id)
+{
+    Vehicule *vehicule = accident->vehicules;
+
+    while (vehicule != NULL) {
+        if (vehicule->id == id) {
+            return vehicule;
+        }
+        vehicule = vehicule->suivant;
     }
     return NULL;
 }
 
-/* Ajoute un nouveau véhicule à l'accident en gardant la liste triée par identifiant. */
-Vehicle *crash_add_vehicle(CrashNode *crash, int id, int purpose)
+// ajoute un vehicule a l'accident en gardant la liste triee par id
+Vehicule *ajouter_vehicule(Accident *accident, int id, int trajet)
 {
-    Vehicle *vehicle = malloc(sizeof(Vehicle));
-    Vehicle *prev = NULL;
-    Vehicle *cur = crash->vehicles;
+    Vehicule *nouveau = malloc(sizeof(Vehicule));
+    Vehicule *precedent = NULL;
+    Vehicule *courant = accident->vehicules;
 
-    if (vehicle == NULL)
-        die("mémoire insuffisante (création d'un véhicule)");
-    vehicle->id = id;
-    vehicle->purpose = purpose;
-    vehicle->has_driver = 0;
-    vehicle->victims = NULL;
-
-    while (cur != NULL && cur->id < id) {
-        prev = cur;
-        cur = cur->next;
+    if (nouveau == NULL) {
+        erreur("memoire insuffisante (creation d'un vehicule)");
     }
-    vehicle->next = cur;
-    if (prev == NULL)
-        crash->vehicles = vehicle;
-    else
-        prev->next = vehicle;
-    return vehicle;
-}
+    nouveau->id = id;
+    nouveau->trajet = trajet;
+    nouveau->a_conducteur = 0;
+    nouveau->victimes = NULL;
 
-/* Met à jour le trajet du véhicule : celui du conducteur en priorité, sinon le premier renseigné. */
-void vehicle_update_purpose(Vehicle *vehicle, int user_type, int purpose)
-{
-    if (vehicle->has_driver == 1)
-        return;
-    if (user_type == 1) {
-        vehicle->purpose = purpose;
-        vehicle->has_driver = 1;
-    } else if (vehicle->purpose <= 0 && purpose > 0) {
-        vehicle->purpose = purpose;
+    while (courant != NULL && courant->id < id) {
+        precedent = courant;
+        courant = courant->suivant;
     }
-}
 
-/* Ajoute une victime à la fin de la liste du véhicule pour garder l'ordre du fichier. */
-void vehicle_add_victim(Vehicle *vehicle, int birth_year, int user_type,
-                        int severity, int gender)
-{
-    Victim *victim = malloc(sizeof(Victim));
-    Victim *cur;
-
-    if (victim == NULL)
-        die("mémoire insuffisante (création d'une victime)");
-    victim->birth_year = birth_year;
-    victim->user_type = user_type;
-    victim->severity = severity;
-    victim->gender = gender;
-    victim->next = NULL;
-
-    if (vehicle->victims == NULL) {
-        vehicle->victims = victim;
+    nouveau->suivant = courant;
+    if (precedent == NULL) {
+        accident->vehicules = nouveau;
     } else {
-        cur = vehicle->victims;
-        while (cur->next != NULL)
-            cur = cur->next;
-        cur->next = victim;
+        precedent->suivant = nouveau;
+    }
+    return nouveau;
+}
+
+// met a jour le trajet du vehicule : celui du conducteur gagne, sinon on garde le premier connu
+void maj_trajet(Vehicule *vehicule, int type_usager, int trajet)
+{
+    if (vehicule->a_conducteur == 1) {
+        return;
+    }
+    if (type_usager == 1) {
+        vehicule->trajet = trajet;
+        vehicule->a_conducteur = 1;
+    } else if (vehicule->trajet <= 0 && trajet > 0) {
+        vehicule->trajet = trajet;
     }
 }
 
-/* Libère un accident avec tous ses véhicules et toutes leurs victimes. */
-void crash_node_free(CrashNode *crash)
+// ajoute une victime a la fin de la liste du vehicule pour garder l'ordre du fichier
+void ajouter_victime(Vehicule *vehicule, int annee_naissance, int type_usager, int gravite, int genre)
 {
-    Vehicle *vehicle = crash->vehicles;
-    Vehicle *next_vehicle;
-    Victim *victim;
-    Victim *next_victim;
+    Victime *nouvelle = malloc(sizeof(Victime));
+    Victime *derniere;
 
-    while (vehicle != NULL) {
-        victim = vehicle->victims;
-        while (victim != NULL) {
-            next_victim = victim->next;
-            free(victim);
-            victim = next_victim;
+    if (nouvelle == NULL) {
+        erreur("memoire insuffisante (creation d'une victime)");
+    }
+    nouvelle->annee_naissance = annee_naissance;
+    nouvelle->type_usager = type_usager;
+    nouvelle->gravite = gravite;
+    nouvelle->genre = genre;
+    nouvelle->suivante = NULL;
+
+    if (vehicule->victimes == NULL) {
+        vehicule->victimes = nouvelle;
+    } else {
+        derniere = vehicule->victimes;
+        while (derniere->suivante != NULL) {
+            derniere = derniere->suivante;
         }
-        next_vehicle = vehicle->next;
-        free(vehicle);
-        vehicle = next_vehicle;
+        derniere->suivante = nouvelle;
     }
-    free(crash);
 }
 
-/* Renvoie le texte correspondant au type d'usager. */
-const char *user_type_label(int user_type)
+// transforme le code du type d'usager en texte (1 conducteur, 2 passager, 3 pieton)
+const char *texte_usager(int type_usager)
 {
-    switch (user_type) {
+    switch (type_usager) {
     case 1: return "Conducteur";
     case 2: return "Passager";
     case 3: return "Piéton";
@@ -145,20 +157,20 @@ const char *user_type_label(int user_type)
     }
 }
 
-/* Renvoie le texte correspondant au genre. */
-const char *gender_label(int gender)
+// transforme le code du genre en texte (1 homme, 2 femme)
+const char *texte_genre(int genre)
 {
-    switch (gender) {
+    switch (genre) {
     case 1: return "homme";
     case 2: return "femme";
     default: return "genre non renseigné";
     }
 }
 
-/* Renvoie le texte correspondant à la gravité. */
-const char *severity_label(int severity)
+// transforme le code de gravité en texte (1 indemne, 2 tue, 3 blesse grave, 4 blesse leger)
+const char *texte_gravite(int gravite)
 {
-    switch (severity) {
+    switch (gravite) {
     case 1: return "indemne";
     case 2: return "tué";
     case 3: return "blessé grave";
@@ -167,17 +179,19 @@ const char *severity_label(int severity)
     }
 }
 
-/* Renvoie le texte correspondant au type de trajet. */
-const char *purpose_label(int purpose)
+// transforme le code du trajet en texte (1 a 5 connus, 6 et plus = autre)
+const char *texte_trajet(int trajet)
 {
-    switch (purpose) {
+    switch (trajet) {
     case 1: return "domicile - travail";
     case 2: return "domicile - école";
     case 3: return "courses";
     case 4: return "déplacement professionnel";
     case 5: return "loisirs";
+    default:
+        if (trajet >= 6) {
+            return "autre";
+        }
+        return "non renseigné";
     }
-    if (purpose >= 6)
-        return "autre";
-    return "non renseigné";
 }
