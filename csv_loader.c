@@ -100,3 +100,40 @@ void ajouter_ligne(ArbreAccidents *arbre, long valeurs[])
     ajouter_victime(vehicule, (int)valeurs[COL_NAISSANCE], type_usager,
                     (int)valeurs[COL_GRAVITE], (int)valeurs[COL_GENRE]);
 }
+
+// lit tout le fichier CSV ligne par ligne et construit l'arbre des accidents
+void charger_csv(const char *chemin, ArbreAccidents *arbre)
+{
+    FILE *fichier;
+    char ligne[TAILLE_LIGNE];
+    long valeurs[NB_COLONNES];
+    int numero_ligne = 0;
+
+    initialiser_arbre(arbre);
+
+    fichier = fopen(chemin, "r");
+    if (fichier == NULL) {
+        erreur_fichier(chemin, 0, "impossible d'ouvrir le fichier");
+    }
+
+    while (fgets(ligne, TAILLE_LIGNE, fichier) != NULL) {
+        numero_ligne++;
+
+        if (strchr(ligne, '\n') == NULL && !feof(fichier)) {
+            erreur_fichier(chemin, numero_ligne, "ligne trop longue");
+        }
+        ligne[strcspn(ligne, "\r\n")] = '\0';
+
+        if (numero_ligne == 1) {
+            verifier_entete(ligne, chemin);
+        } else if (ligne[0] != '\0') {
+            lire_ligne(ligne, valeurs, chemin, numero_ligne);
+            ajouter_ligne(arbre, valeurs);
+        }
+    }
+    fclose(fichier);
+
+    if (arbre->nombre == 0) {
+        erreur_fichier(chemin, 0, "le fichier ne contient aucune donnée");
+    }
+}
