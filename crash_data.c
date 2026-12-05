@@ -29,7 +29,7 @@ static int demander_nombre(const char *question, long minimum, long maximum, lon
     }
 }
 
-// affiche l'age de la victime (annee de l'accident moins annee de naissance)
+// affiche l'age de la victime (année de l'accident moins année de naissance)
 static void afficher_age(int annee, int annee_naissance)
 {
     int age = annee - annee_naissance;
@@ -51,7 +51,7 @@ static void afficher_victime(Victime *victime, int annee)
     printf(", %s, %s\n", texte_genre(victime->genre), texte_gravite(victime->gravite));
 }
 
-// affiche un vehicule puis toutes ses victimes
+// affiche un véhicule puis toutes ses victimes
 static void afficher_vehicule(Vehicule *vehicule, int annee)
 {
     Victime *victime = vehicule->victimes;
@@ -63,7 +63,7 @@ static void afficher_vehicule(Vehicule *vehicule, int annee)
     }
 }
 
-// affiche un accident avec ses vehicules et leurs victimes
+// affiche un accident avec ses véhicules et leurs victimes
 static void afficher_accident(Accident *accident)
 {
     int annee = annee_de_cle(accident->cle);
@@ -77,7 +77,7 @@ static void afficher_accident(Accident *accident)
     printf("\n");
 }
 
-// charge le fichier puis affiche les accidents demandes jusqu'a ce que l'utilisateur tape q
+// charge le fichier puis affiche les accidents demandés jusqu'à ce que l'utilisateur tape q
 void lancer_crash_data(const char *chemin_csv)
 {
     ArbreAccidents arbre;
