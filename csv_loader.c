@@ -2,112 +2,101 @@
 #include <stdlib.h>
 #include <string.h>
 #include "csv_loader.h"
-#include "util.h"
 
-#define LINE_MAX_LEN 256
-#define NB_COLUMNS 9
+#define TAILLE_LIGNE 256
+#define NB_COLONNES 9
 
-#define COL_YEAR 0
+#define COL_ANNEE 0
 #define COL_COLLISION 1
-#define COL_VEHICLE 2
-#define COL_USER_TYPE 4
-#define COL_SEVERITY 5
-#define COL_GENDER 6
-#define COL_BIRTH_YEAR 7
-#define COL_PURPOSE 8
-/* nom et bornes de chaque colonne, pour vérifier les valeurs */
-static const char *col_name[NB_COLUMNS] = {
-    "year", "collision_id", "vehicle_id", "location", "user_type",
-    "severity", "gender", "birth_year", "purpose"
-};
-static const long col_min[NB_COLUMNS] = { 1, 0, 0, -32768, 0, 0, 0, 0, -128 };
-static const long col_max[NB_COLUMNS] = { 9999, 99999999, 65535, 32767, 255, 255, 255, 65535, 127 };
-/* Lit un nombre dans line à partir de *pos, renvoie 0 si le champ est bon, -1 sinon */
-static int read_field(const char *line, int *pos, long *value, int is_last)
-{
-    int i = *pos;
-    int sign = 1;
-    int nb_digits = 0;
-    long result = 0;
+#define COL_VEHICULE 2
+#define COL_TYPE_USAGER 4
+#define COL_GRAVITE 5
+#define COL_GENRE 6
+#define COL_NAISSANCE 7
+#define COL_TRAJET 8
 
-    if (line[i] == '-') {
-        sign = -1;
-        i++;
-    }
-    while (line[i] >= '0' && line[i] <= '9') {
-        result = result * 10 + (line[i] - '0');
-        if (result > 999999999)
-            return -1;
-        nb_digits++;
-        i++;
-    }
-    if (nb_digits == 0)
-        return -1;
-    if (is_last && line[i] != '\0')
-        return -1;
-    if (!is_last) {
-        if (line[i] != ';')
-            return -1;
-        i++;
-    }
-    *value = sign * result;
-    *pos = i;
-    return 0;
-}
-/* Découpe une ligne en 9 nombres et arrête tout si une valeur est pas bonne */
-static void parse_row(const char *line, long fields[], const char *path, int line_number)
+const char *nom_colonne[NB_COLONNES] = {"year", "collision_id", "vehicle_id", "location", "user_type", "severity", "gender", "birth_year", "purpose"};
+const long min_colonne[NB_COLONNES] = { 1, 0, 0, -32768, 0, 0, 0, 0, -128 };
+const long max_colonne[NB_COLONNES] = { 9999, 99999999, 65535, 32767, 255, 255, 255, 65535, 127 };
+
+// affiche une erreur sur le fichier (avec le numero de ligne si il est positif) puis arrete le programme
+void erreur_fichier(const char *chemin, int numero_ligne, const char *message)
 {
-    int pos = 0;
+    if (numero_ligne > 0) {
+        fprintf(stderr, "Erreur : %s, ligne %d : %s\n", chemin, numero_ligne, message);
+    } else {
+        fprintf(stderr, "Erreur : %s : %s\n", chemin, message);
+    }
+    exit(EXIT_FAILURE);
+}
+
+// verifie la premiere ligne : 9 colonnes separees par des ';' et la premiere s'appelle "year"
+void verifier_entete(const char *ligne, const char *chemin)
+{
+    int nb_points_virgules = 0;
     int i;
 
-    for (i = 0; i < NB_COLUMNS; i++) {
-        if (read_field(line, &pos, &fields[i], i == NB_COLUMNS - 1) != 0) {
-            fprintf(stderr, "Erreur : %s, ligne %d : colonne %d (%s) vide ou invalide.\n"
-                    "  Ligne lue : \"%s\"\n", path, line_number, i + 1, col_name[i], line);
-            exit(EXIT_FAILURE);
-        }
-        if (fields[i] < col_min[i] || fields[i] > col_max[i]) {
-            fprintf(stderr, "Erreur : %s, ligne %d : colonne %d (%s) hors limites "
-                    "(%ld, attendu entre %ld et %ld).\n", path, line_number, i + 1,
-                    col_name[i], fields[i], col_min[i], col_max[i]);
-            exit(EXIT_FAILURE);
+    for (i = 0; ligne[i] != '\0'; i++) {
+        if (ligne[i] == ';') {
+            nb_points_virgules++;
         }
     }
+    if (nb_points_virgules != NB_COLONNES - 1 || strncmp(ligne, "year;", 5) != 0) {
+        erreur_fichier(chemin, 1, "en-tête invalide (il faut 9 colonnes séparées par des ';', la première est \"year\")");
+    }
 }
-/* Vérifie l'en-tête : 9 colonnes séparées par des ';' et la première c'est "year" */
-static void check_header(const char *line, const char *path)
+
+// lit les 9 nombres d'une ligne dans valeurs et verifie qu'ils sont dans les limites
+void lire_ligne(const char *ligne, long valeurs[], const char *chemin, int numero_ligne)
 {
-    int separators = 0;
+    char reste;
+    int nb_lus;
     int i;
 
-    for (i = 0; line[i] != '\0'; i++) {
-        if (line[i] == ';')
-            separators++;
+    for (i = 0; ligne[i] != '\0'; i++) {
+        if (ligne[i] == ' ' || ligne[i] == '\t') {
+            erreur_fichier(chemin, numero_ligne, "ligne invalide (espace interdit)");
+        }
     }
-    if (separators != NB_COLUMNS - 1 || strncmp(line, "year;", 5) != 0) {
-        fprintf(stderr, "Erreur : %s : en-tête invalide (attendu %d colonnes séparées "
-                "par ';', la première étant \"year\").\n", path, NB_COLUMNS);
-        exit(EXIT_FAILURE);
+
+    nb_lus = sscanf(ligne, "%ld;%ld;%ld;%ld;%ld;%ld;%ld;%ld;%ld%c",
+                    &valeurs[0], &valeurs[1], &valeurs[2], &valeurs[3], &valeurs[4],
+                    &valeurs[5], &valeurs[6], &valeurs[7], &valeurs[8], &reste);
+    if (nb_lus != NB_COLONNES) {
+        erreur_fichier(chemin, numero_ligne, "ligne invalide (il faut exactement 9 nombres séparés par des ';')");
+    }
+
+    for (i = 0; i < NB_COLONNES; i++) {
+        if (valeurs[i] < min_colonne[i] || valeurs[i] > max_colonne[i]) {
+            fprintf(stderr, "Erreur : %s, ligne %d : colonne %d (%s) est hors limites\n",
+                    chemin, numero_ligne, i + 1, nom_colonne[i]);
+            exit(EXIT_FAILURE);
+        }
     }
 }
-/* Range une ligne du fichier dans l'arbre : l'accident, puis le véhicule, puis la victime */
-static void add_row(CrashTree *tree, LoadStats *stats, long f[])
-{
-    long long key = crash_make_key((int)f[COL_YEAR], f[COL_COLLISION]);
-    CrashNode *crash = avl_find(tree, key);
-    Vehicle *vehicle;
 
-    if (crash == NULL) {
-        crash = crash_node_create(key);
-        avl_insert(tree, crash);
+// range la ligne dans l'arbre : d'abord l'accident, puis le vehicule, puis la victime
+void ajouter_ligne(ArbreAccidents *arbre, long valeurs[])
+{
+    long long cle = creer_cle((int)valeurs[COL_ANNEE], valeurs[COL_COLLISION]);
+    int id_vehicule = (int)valeurs[COL_VEHICULE];
+    int type_usager = (int)valeurs[COL_TYPE_USAGER];
+    int trajet = (int)valeurs[COL_TRAJET];
+    Accident *accident;
+    Vehicule *vehicule;
+
+    accident = chercher_accident(arbre, cle);
+    if (accident == NULL) {
+        accident = creer_accident(cle);
+        inserer_accident(arbre, accident);
     }
-    vehicle = crash_find_vehicle(crash, (int)f[COL_VEHICLE]);
-    if (vehicle == NULL) {
-        vehicle = crash_add_vehicle(crash, (int)f[COL_VEHICLE], (int)f[COL_PURPOSE]);
-        stats->vehicles++;
+
+    vehicule = chercher_vehicule(accident, id_vehicule);
+    if (vehicule == NULL) {
+        vehicule = ajouter_vehicule(accident, id_vehicule, trajet);
     }
-    vehicle_update_purpose(vehicle, (int)f[COL_USER_TYPE], (int)f[COL_PURPOSE]);
-    vehicle_add_victim(vehicle, (int)f[COL_BIRTH_YEAR], (int)f[COL_USER_TYPE],
-                       (int)f[COL_SEVERITY], (int)f[COL_GENDER]);
-    stats->rows++;
+    maj_trajet(vehicule, type_usager, trajet);
+
+    ajouter_victime(vehicule, (int)valeurs[COL_NAISSANCE], type_usager,
+                    (int)valeurs[COL_GRAVITE], (int)valeurs[COL_GENRE]);
 }
