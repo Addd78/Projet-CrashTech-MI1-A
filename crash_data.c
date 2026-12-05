@@ -3,105 +3,110 @@
 #include "crash_data.h"
 #include "csv_loader.h"
 
-#define INPUT_SIZE 64
-/* Pose la question jusqu'à avoir un nombre entre min et max, et le range dans *result.*/
-static int ask_number(const char *question, long min, long max, long *result)
+#define TAILLE_SAISIE 64
+
+// redemande jusqu'a avoir un nombre entre minimum et maximum, renvoie 0 si l'utilisateur tape q
+static int demander_nombre(const char *question, long minimum, long maximum, long *resultat)
 {
-    char text[INPUT_SIZE];
-    char extra_char;
-    long number;
-    int nb_read;
+    char saisie[TAILLE_SAISIE];
+    char reste;
+    long nombre;
+    int nb_lus;
 
     while (1) {
         printf("%s", question);
 
-        /* fgets renvoie NULL si on ne peut plus lire (Ctrl+D) : on quitte aussi */
-        if (fgets(text, INPUT_SIZE, stdin) == NULL || text[0] == 'q')
+        if (fgets(saisie, TAILLE_SAISIE, stdin) == NULL || saisie[0] == 'q') {
             return 0;
+        }
 
-        /* On essaie de lire un nombre, puis un caractère.*/
-        nb_read = sscanf(text, "%ld %c", &number, &extra_char);
-        if (nb_read == 1 && number >= min && number <= max) {
-            *result = number;
+        nb_lus = sscanf(saisie, "%ld %c", &nombre, &reste);
+        if (nb_lus == 1 && nombre >= minimum && nombre <= maximum) {
+            *resultat = nombre;
             return 1;
         }
-        printf("Saisie invalide : entrez un nombre entre %ld et %ld (q pour quitter).\n", min, max);
+        printf("Saisie invalide : entrez un nombre entre %ld et %ld (q pour quitter).\n", minimum, maximum);
     }
 }
-/* Affiche l'âge de la victime (année de l'accident - année de naissance) */
-static void print_age(int year, int birth_year)
-{
-    int age = year - birth_year;
 
-    /* 0 = année de naissance inconnue (une naissance après l'accident n'a pas de sens non plus) */
-    if (birth_year <= 0 || birth_year > year)
+// affiche l'age de la victime (annee de l'accident moins annee de naissance)
+static void afficher_age(int annee, int annee_naissance)
+{
+    int age = annee - annee_naissance;
+
+    if (annee_naissance <= 0 || annee_naissance > annee) {
         printf("âge inconnu");
-    else if (age == 1)
+    } else if (age == 1) {
         printf("1 an");
-    else
+    } else {
         printf("%d ans", age);
-}
-
-/* Affiche une victime sur une ligne */
-static void print_victim(Victim *victim, int year)
-{
-    printf("  - %s, ", user_type_label(victim->user_type));
-    print_age(year, victim->birth_year);
-    printf(", %s, %s\n", gender_label(victim->gender), severity_label(victim->severity));
-}
-
-/* Affiche un véhicule, puis toutes ses victimes */
-static void print_vehicle(Vehicle *vehicle, int year)
-{
-    Victim *victim = vehicle->victims;
-
-    printf("\nVéhicule %d - trajet : %s\n", vehicle->id, purpose_label(vehicle->purpose));
-    while (victim != NULL) {
-        print_victim(victim, year);
-        victim = victim->next;
     }
 }
 
-/* Affiche un accident avec ses véhicules et leurs victimes */
-static void print_crash(CrashNode *crash)
+// affiche une victime sur une ligne
+static void afficher_victime(Victime *victime, int annee)
 {
-    int year = crash_key_year(crash->key);
-    Vehicle *vehicle = crash->vehicles;
+    printf("  - %s, ", texte_usager(victime->type_usager));
+    afficher_age(annee, victime->annee_naissance);
+    printf(", %s, %s\n", texte_genre(victime->genre), texte_gravite(victime->gravite));
+}
 
-    printf("\nAccident %d-%ld\n", year, crash_key_id(crash->key));
-    while (vehicle != NULL) {
-        print_vehicle(vehicle, year);
-        vehicle = vehicle->next;
+// affiche un vehicule puis toutes ses victimes
+static void afficher_vehicule(Vehicule *vehicule, int annee)
+{
+    Victime *victime = vehicule->victimes;
+
+    printf("\nVéhicule %d - trajet : %s\n", vehicule->id, texte_trajet(vehicule->trajet));
+    while (victime != NULL) {
+        afficher_victime(victime, annee);
+        victime = victime->suivante;
+    }
+}
+
+// affiche un accident avec ses vehicules et leurs victimes
+static void afficher_accident(Accident *accident)
+{
+    int annee = annee_de_cle(accident->cle);
+    Vehicule *vehicule = accident->vehicules;
+
+    printf("\nAccident %d-%ld\n", annee, id_de_cle(accident->cle));
+    while (vehicule != NULL) {
+        afficher_vehicule(vehicule, annee);
+        vehicule = vehicule->suivant;
     }
     printf("\n");
 }
-/* Charge le fichier, puis affiche les accidents demandés jusqu'à ce qu'on tape q */
-void crash_data_run(const char *csv_path)
+
+// charge le fichier puis affiche les accidents demandes jusqu'a ce que l'utilisateur tape q
+void lancer_crash_data(const char *chemin_csv)
 {
-    CrashTree tree;
-    CrashNode *crash;
-    long year;
-    long collision_id;
+    ArbreAccidents arbre;
+    Accident *accident;
+    long annee;
+    long id_collision;
 
-    csv_load(csv_path, &tree);
-    if (tree.count == 1)
+    charger_csv(chemin_csv, &arbre);
+    if (arbre.nombre == 1) {
         printf("1 accident chargé.\n\n");
-    else
-        printf("%d accidents chargés.\n\n", tree.count);
-
-    while (1) {
-        /* si l'utilisateur tape q à une des deux questions, on sort de la boucle */
-        if (!ask_number("Année (q pour quitter) : ", 1, 9999, &year))
-            break;
-        if (!ask_number("Identifiant : ", 0, CRASH_ID - 1, &collision_id))
-            break;
-
-        crash = avl_find(&tree, crash_make_key((int)year, collision_id));
-        if (crash == NULL)
-            printf("Aucun accident trouvé.\n\n");
-        else
-            print_crash(crash);
+    } else {
+        printf("%d accidents chargés.\n\n", arbre.nombre);
     }
 
-    avl_free(&tree);
+    while (1) {
+        if (!demander_nombre("Année (q pour quitter) : ", 1, 9999, &annee)) {
+            break;
+        }
+        if (!demander_nombre("Identifiant : ", 0, FACTEUR_CLE - 1, &id_collision)) {
+            break;
+        }
+
+        accident = chercher_accident(&arbre, creer_cle((int)annee, id_collision));
+        if (accident == NULL) {
+            printf("Aucun accident trouvé.\n\n");
+        } else {
+            afficher_accident(accident);
+        }
+    }
+
+    liberer_arbre(&arbre);
 }
