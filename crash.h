@@ -1,50 +1,48 @@
 #ifndef CRASH_H
 #define CRASH_H
 
-#define CRASH_ID 100000000LL
+#define FACTEUR_CLE 100000000LL
 
-/* Une victime, maillon de la liste des victimes d'un véhicule. */
-typedef struct Victim {
-    int birth_year;
-    int user_type;
-    int severity;
-    int gender;
-    struct Victim *next;
-} Victim;
+typedef struct Victime {
+    int annee_naissance;
+    int type_usager;
+    int gravite;
+    int genre;
+    struct Victime *suivante;
+} Victime;
 
-/* Un véhicule, maillon de la liste des véhicules d'un accident. */
-typedef struct Vehicle {
+typedef struct Vehicule {
     int id;
-    int purpose;
-    int has_driver;
-    Victim *victims;
-    struct Vehicle *next;
-} Vehicle;
+    int trajet;
+    int a_conducteur;
+    Victime *victimes;
+    struct Vehicule *suivant;
+} Vehicule;
 
-/* Un accident, nœud de l'arbre AVL. */
-typedef struct CrashNode {
-    long long key;
-    int height;
-    Vehicle *vehicles;
-    struct CrashNode *left;
-    struct CrashNode *right;
-} CrashNode;
+typedef struct Accident {
+    long long cle;
+    int hauteur;
+    Vehicule *vehicules;
+    struct Accident *gauche;
+    struct Accident *droite;
+} Accident;
 
-long long crash_make_key(int year, long collision_id);
-int crash_key_year(long long key);
-long crash_key_id(long long key);
+long long creer_cle(int annee, long id_collision);
+int annee_de_cle(long long cle);
+long id_de_cle(long long cle);
 
-CrashNode *crash_node_create(long long key);
-Vehicle *crash_find_vehicle(CrashNode *crash, int id);
-Vehicle *crash_add_vehicle(CrashNode *crash, int id, int purpose);
-void vehicle_update_purpose(Vehicle *vehicle, int user_type, int purpose);
-void vehicle_add_victim(Vehicle *vehicle, int birth_year, int user_type,
-                        int severity, int gender);
-void crash_node_free(CrashNode *crash);
+Accident *creer_accident(long long cle);
+void liberer_accident(Accident *accident);
 
-const char *user_type_label(int user_type);
-const char *gender_label(int gender);
-const char *severity_label(int severity);
-const char *purpose_label(int purpose);
+Vehicule *chercher_vehicule(Accident *accident, int id);
+Vehicule *ajouter_vehicule(Accident *accident, int id, int trajet);
+void maj_trajet(Vehicule *vehicule, int type_usager, int trajet);
+
+void ajouter_victime(Vehicule *vehicule, int annee_naissance, int type_usager, int gravite, int genre);
+
+const char *texte_usager(int type_usager);
+const char *texte_genre(int genre);
+const char *texte_gravite(int gravite);
+const char *texte_trajet(int trajet);
 
 #endif
