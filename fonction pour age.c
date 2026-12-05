@@ -64,7 +64,7 @@ Maillon *remplirListeAges(FILE *fichier)
     int nbValeurs;
     // Passer la première ligne, qui contient les noms des colonnes
     fgets(ligne, sizeof(ligne), fichier);
-
+    // ajouter une ligne pour verifier si l'anne vaut 0
     while (fgets(ligne, sizeof(ligne), fichier) != NULL) {
         int anneeAccident, typeUsager, genre, anneeNaissance;
 
