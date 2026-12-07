@@ -55,13 +55,14 @@ int i=annee_lu-ANNEE_DEBUT;        //calcul pour mettre l'année recherché dans
 
     if(sever>4||sever<=0){
         printf("erreur pour la severité");
-        return ;
+        return 1;
     }
 
     if(num_acc<=0){
     printf("Erreur : numero d'accident invalide\n");
-    return;
-
+    return 1;
+    }
+        
 if(sever==1){
          nombre[i].SEVERITE.indemne++;
            }
