@@ -110,7 +110,7 @@ void afficher_annee(stat_year nombre[20]){
     
 
 
-int main() {
+int main_year() {
 
     stat_year nombre[20]={0};
     
