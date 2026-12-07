@@ -18,5 +18,7 @@ typedef struct {
 
 int import_annee(FILE*fichier,stat_year nombre[20]);
 
+void afficher_annee(stat_year nombre[20]);
+
 
 
