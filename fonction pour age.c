@@ -64,7 +64,7 @@ Maillon *remplirListeAges(FILE *fichier)
     int nbValeurs;
     // Passer la première ligne, qui contient les noms des colonnes
     fgets(ligne, sizeof(ligne), fichier);
-    // ajouter une ligne pour verifier si l'anne vaut 0
+    
     while (fgets(ligne, sizeof(ligne), fichier) != NULL) {
         int anneeAccident, typeUsager, genre, anneeNaissance;
 
@@ -75,7 +75,7 @@ Maillon *remplirListeAges(FILE *fichier)
             return NULL;
         }
 
-        if (genre == 1 || genre == 2) {
+        if ((genre == 1 || genre == 2) && typeUsager >= 1 && typeUsager <= 3 && anneeNaissance > 0 && anneeNaissance <= anneeAccident) {
             int age = calculeage(anneeAccident, anneeNaissance);
             Maillon *resultat = mettreAjoure(tete, age, genre, typeUsager);
 
@@ -91,30 +91,28 @@ Maillon *remplirListeAges(FILE *fichier)
     return tete;
 }
   
-
-
-
-
 int compterPourAge(Maillon *maillon, int filtreGenre, int filtreType)
 {
     int nombre = 0;
 
-    for (int genre = 1; genre <= 2; genre++) {
-        if (filtreGenre != 0 && filtreGenre != genre) {
-            continue;
-        }
-
-        for (int type = 1; type <= 3; type++) {
-            if (filtreType != 0 && filtreType != type) {
-                continue;
+    for (int type = 1; type <= 3; type++) {
+        if (filtreType == 0 || filtreType == type) {
+            if (filtreGenre == 0 || filtreGenre == 1) {
+                nombre += maillon->compteur[0][type - 1];
             }
 
-            nombre += maillon->compteur[genre - 1][type - 1];
+            if (filtreGenre == 0 || filtreGenre == 2) {
+                nombre += maillon->compteur[1][type - 1];
+            }
         }
     }
 
     return nombre;
 }
+
+
+
+
 
 void afficherPourcentages(Maillon *tete, int filtreGenre, int filtreType){
     
