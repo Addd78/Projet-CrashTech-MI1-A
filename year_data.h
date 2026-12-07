@@ -25,5 +25,5 @@ void afficher_annee(stat_year nombre[20]);
 
 int main_year(char nom_fichier[]);
 
-
+#endif
 
