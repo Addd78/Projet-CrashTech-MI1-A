@@ -131,7 +131,11 @@ int main_year() {
     printf("\n1 - Consulter une année\n");
     printf("0 - Quitter\n");
 
-    scanf("%d",&choix);
+    if(scanf("%d",&choix)!=1){
+    printf("Erreur de saisie\n");
+    fclose(fichier);
+    return 1;
+}
 
     if(choix==1){
         afficher_annee(nombre);
