@@ -16,3 +16,4 @@ typedef struct {
     severite SEVERITE;
 } stat_year;
 
+int import_annee(FILE*fichier,stat_year nombre[20]);
