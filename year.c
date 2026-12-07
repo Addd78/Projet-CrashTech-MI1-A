@@ -115,7 +115,7 @@ int main() {
     stat_year nombre[20]={0};
     
     FILE *fichier = fopen("data.csv", "r");
-
+    int choix;
     if (fichier == NULL) {
         printf("Problème d'ouverture\n");
         return 1;
@@ -126,8 +126,23 @@ int main() {
     return 1;
     }
 
-    afficher_annee( nombre );
+    while(1){
+    
+    printf("\n1 - Consulter une année\n");
+    printf("0 - Quitter\n");
 
+    scanf("%d",&choix);
+
+    if(choix==1){
+        afficher_annee(nombre);
+    }
+    else if(choix==0){
+        break;
+    }
+    else{
+        printf("Erreur : choix invalide\n");
+    }
+}
     fclose(fichier);
 
     return 0;
