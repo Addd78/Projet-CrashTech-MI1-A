@@ -20,7 +20,7 @@ typedef struct {
     severite SEVERITE;
 } stat_year;
 
-void import_annee(FILE*fichier,stat_year nombre[20]){
+int import_annee(FILE*fichier,stat_year nombre[20]){
 
 
 char ligne[900];
@@ -33,7 +33,7 @@ int temp1,temp2,temp3;
     
 if(fgets(ligne,sizeof(ligne),fichier)==NULL){        //lit l'entete et verifie si ce n'est pas vide 
 printf("lecture impossible du fichier");
-    return ;
+    return 1;
 }
     
 while(fgets(ligne,sizeof(ligne),fichier)!=NULL){
@@ -41,13 +41,13 @@ while(fgets(ligne,sizeof(ligne),fichier)!=NULL){
 
         if(resultat!=6){                                                //verifie si il n'y a pas au moins une donnée manquante
             printf("le fichier n'a pas lu toutes les donnees");
-            return;
+            return 1;
         }
 
 
 if(annee_lu<2005||annee_lu>2024){                    //verifie si l'année recherchée est bien dans l'interval demandé
     printf("année non traité dans ces stats");
-    return ;
+    return 1 ;
 }
 
 
@@ -119,7 +119,10 @@ int main() {
         return 1;
     }
 
-    import_annee(fichier,nombre);
+    if(import_annee(fichier,nombre)!=0){
+    fclose(fichier);
+    return 1;
+    }
 
     afficher_annee( nombre );
 
