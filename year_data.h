@@ -1,3 +1,6 @@
+#ifndef YEAR_H
+#define YEAR_H
+
 #include <stdio.h>
 
 #define ANNEE_DEBUT 2005
