@@ -53,6 +53,15 @@ if(annee_lu<2005||annee_lu>2024){                    //verifie si l'année reche
 
 int i=annee_lu-ANNEE_DEBUT;        //calcul pour mettre l'année recherché dans le tableau
 
+    if(sever>4||sever<=0){
+        printf("erreur pour la severité");
+        return ;
+    }
+
+    if(num_acc<=0){
+    printf("Erreur : numero d'accident invalide\n");
+    return;
+
 if(sever==1){
          nombre[i].SEVERITE.indemne++;
            }
