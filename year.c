@@ -114,7 +114,7 @@ int main_year(char nom_fichier[]) {
 
     stat_year nombre[20]={0};
     
-    FILE *fichier = fopen("nom_fichier", "r");
+    FILE *fichier = fopen(nom_fichier, "r");
     int choix;
     if (fichier == NULL) {
         printf("Problème d'ouverture\n");
