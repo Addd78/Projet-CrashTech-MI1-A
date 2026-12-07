@@ -82,6 +82,7 @@ if(sever==1){
         }
 
     }
+    return 0;
 }
 
 void afficher_annee(stat_year nombre[20]){
