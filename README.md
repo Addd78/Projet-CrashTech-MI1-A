@@ -195,14 +195,6 @@ Projet-CrashTech-MI1-A/
 
 ---
 
-## Limites connues
-
-- `YEAR_DATA` s'arrête avec « erreur pour la severité » sur le gros fichier, qui contient 419 lignes de gravité 0
-- `YEAR_DATA` compte le nombre d'accidents avec le plus grand identifiant de l'année, ce qui peut donner un nombre légèrement trop élevé si des identifiants manquent
-- Les noms de variables et de fonctions de `YEAR_DATA` et `AGE_DATA` ne sont pas encore tous en français
-
----
-
 ## Auteurs
 
 Projet réalisé par **Adel CHAOUCHI**, **Mehdi El kharroubi** et **Sayfeddine Kadraoui** (CY Tech, Pré-Ing 2, groupe MI1-A).
