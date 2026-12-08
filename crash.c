@@ -37,7 +37,7 @@ Accident *creer_accident(long long cle)
 }
 
 // libere toutes les victimes d'une liste
-static void liberer_victimes(Victime *victime)
+void liberer_victimes(Victime *victime)
 {
     Victime *suivante;
 
