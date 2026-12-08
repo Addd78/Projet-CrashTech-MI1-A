@@ -2,7 +2,7 @@
 #include "avl.h"
 
 // renvoie le plus grand des deux nombres
-static int plus_grand(int a, int b)
+int plus_grand(int a, int b)
 {
     if (a > b) {
         return a;
@@ -11,7 +11,7 @@ static int plus_grand(int a, int b)
 }
 
 // renvoie la hauteur d'un noeud (0 si le noeud n'existe pas)
-static int hauteur_noeud(Accident *noeud)
+int hauteur_noeud(Accident *noeud)
 {
     if (noeud == NULL) {
         return 0;
@@ -20,13 +20,13 @@ static int hauteur_noeud(Accident *noeud)
 }
 
 // recalcule la hauteur d'un noeud a partir de ses deux fils
-static void maj_hauteur(Accident *noeud)
+void maj_hauteur(Accident *noeud)
 {
     noeud->hauteur = 1 + plus_grand(hauteur_noeud(noeud->gauche), hauteur_noeud(noeud->droite));
 }
 
 // rotation a droite : le fils gauche monte, renvoie le nouveau noeud du haut
-static Accident *rotation_droite(Accident *haut)
+Accident *rotation_droite(Accident *haut)
 {
     Accident *nouveau_haut = haut->gauche;
 
@@ -38,7 +38,7 @@ static Accident *rotation_droite(Accident *haut)
 }
 
 // rotation a gauche : le fils droit monte, renvoie le nouveau noeud du haut
-static Accident *rotation_gauche(Accident *haut)
+Accident *rotation_gauche(Accident *haut)
 {
     Accident *nouveau_haut = haut->droite;
 
@@ -50,7 +50,7 @@ static Accident *rotation_gauche(Accident *haut)
 }
 
 // reequilibre le noeud si un cote est trop haut, renvoie le noeud qui doit etre en haut
-static Accident *reequilibrer(Accident *noeud)
+Accident *reequilibrer(Accident *noeud)
 {
     int equilibre;
 
@@ -75,7 +75,7 @@ static Accident *reequilibrer(Accident *noeud)
 }
 
 // place le nouvel accident dans le sous-arbre, renvoie le noeud du haut de ce sous-arbre
-static Accident *inserer_rec(Accident *racine, Accident *nouveau)
+Accident *inserer_rec(Accident *racine, Accident *nouveau)
 {
     if (racine == NULL) {
         return nouveau;
@@ -122,78 +122,8 @@ void inserer_accident(ArbreAccidents *arbre, Accident *accident)
     arbre->nombre++;
 }
 
-// renvoie la hauteur de l'arbre
-int hauteur_arbre(ArbreAccidents *arbre)
-{
-    return hauteur_noeud(arbre->racine);
-}
-
-// verifie que les cles arrivent dans l'ordre croissant en parcourant l'arbre de gauche a droite
-static int cles_triees(Accident *noeud, long long *cle_precedente)
-{
-    if (noeud == NULL) {
-        return 1;
-    }
-    if (!cles_triees(noeud->gauche, cle_precedente)) {
-        return 0;
-    }
-    if (noeud->cle <= *cle_precedente) {
-        return 0;
-    }
-    *cle_precedente = noeud->cle;
-    return cles_triees(noeud->droite, cle_precedente);
-}
-
-// verifie que chaque noeud est equilibre et que sa hauteur est juste
-static int est_equilibre(Accident *noeud)
-{
-    int hauteur_gauche;
-    int hauteur_droite;
-    int difference;
-
-    if (noeud == NULL) {
-        return 1;
-    }
-    hauteur_gauche = hauteur_noeud(noeud->gauche);
-    hauteur_droite = hauteur_noeud(noeud->droite);
-    difference = hauteur_gauche - hauteur_droite;
-    if (difference > 1 || difference < -1) {
-        return 0;
-    }
-    if (noeud->hauteur != 1 + plus_grand(hauteur_gauche, hauteur_droite)) {
-        return 0;
-    }
-    if (!est_equilibre(noeud->gauche)) {
-        return 0;
-    }
-    return est_equilibre(noeud->droite);
-}
-
-// compte les noeuds d'un sous-arbre
-static int compter_noeuds(Accident *noeud)
-{
-    if (noeud == NULL) {
-        return 0;
-    }
-    return 1 + compter_noeuds(noeud->gauche) + compter_noeuds(noeud->droite);
-}
-
-// renvoie 1 si l'arbre est un AVL valide, 0 sinon
-int verifier_arbre(ArbreAccidents *arbre)
-{
-    long long cle_precedente = -1;
-
-    if (!cles_triees(arbre->racine, &cle_precedente)) {
-        return 0;
-    }
-    if (!est_equilibre(arbre->racine)) {
-        return 0;
-    }
-    return compter_noeuds(arbre->racine) == arbre->nombre;
-}
-
 // libere tous les noeuds d'un sous-arbre
-static void liberer_rec(Accident *noeud)
+void liberer_rec(Accident *noeud)
 {
     if (noeud == NULL) {
         return;
