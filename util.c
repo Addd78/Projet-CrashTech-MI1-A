@@ -6,5 +6,5 @@
 void erreur(const char *message)
 {
     fprintf(stderr, "Erreur : %s\n", message);
-    exit(EXIT_FAILURE);
+    exit(1);
 }
