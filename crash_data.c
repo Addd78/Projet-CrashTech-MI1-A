@@ -6,7 +6,7 @@
 #define TAILLE_SAISIE 64
 
 // redemande jusqu'a avoir un nombre entre minimum et maximum, renvoie 0 si l'utilisateur tape q
-static int demander_nombre(const char *question, long minimum, long maximum, long *resultat)
+int demander_nombre(const char *question, long minimum, long maximum, long *resultat)
 {
     char saisie[TAILLE_SAISIE];
     char reste;
@@ -30,7 +30,7 @@ static int demander_nombre(const char *question, long minimum, long maximum, lon
 }
 
 // affiche l'age de la victime (année de l'accident moins année de naissance)
-static void afficher_age(int annee, int annee_naissance)
+void afficher_age(int annee, int annee_naissance)
 {
     int age = annee - annee_naissance;
 
@@ -44,7 +44,7 @@ static void afficher_age(int annee, int annee_naissance)
 }
 
 // affiche une victime sur une ligne
-static void afficher_victime(Victime *victime, int annee)
+void afficher_victime(Victime *victime, int annee)
 {
     printf("  - %s, ", texte_usager(victime->type_usager));
     afficher_age(annee, victime->annee_naissance);
@@ -52,7 +52,7 @@ static void afficher_victime(Victime *victime, int annee)
 }
 
 // affiche un véhicule puis toutes ses victimes
-static void afficher_vehicule(Vehicule *vehicule, int annee)
+void afficher_vehicule(Vehicule *vehicule, int annee)
 {
     Victime *victime = vehicule->victimes;
 
@@ -64,7 +64,7 @@ static void afficher_vehicule(Vehicule *vehicule, int annee)
 }
 
 // affiche un accident avec ses véhicules et leurs victimes
-static void afficher_accident(Accident *accident)
+void afficher_accident(Accident *accident)
 {
     int annee = annee_de_cle(accident->cle);
     Vehicule *vehicule = accident->vehicules;
