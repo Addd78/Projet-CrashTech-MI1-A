@@ -1,7 +1,13 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "age_data.h"
 #include "crash_data.h"
+#include "year_data.h"
+
+#ifdef _WIN32
+#include <windows.h>
+#endif
 
 // affiche comment lancer le programme
 static void afficher(const char *programme)
@@ -9,9 +15,13 @@ static void afficher(const char *programme)
     fprintf(stderr, "Usage : %s <YEAR_DATA|AGE_DATA|CRASH_DATA> <fichier.csv>\n", programme);
 }
 
-// lance le mode demande (pour l'instant seul CRASH_DATA est fait dans cette partie)
+// lance le mode demandé (YEAR_DATA, AGE_DATA ou CRASH_DATA)
 int main(int argc, char *argv[])
 {
+#ifdef _WIN32
+    SetConsoleOutputCP(65001);
+#endif
+
     if (argc != 3) {
         afficher(argv[0]);
         return EXIT_FAILURE;
@@ -22,9 +32,18 @@ int main(int argc, char *argv[])
         return EXIT_SUCCESS;
     }
 
-    if (strcmp(argv[1], "YEAR_DATA") == 0 || strcmp(argv[1], "AGE_DATA") == 0) {
-        fprintf(stderr, "Erreur : le mode %s n'est pas inclus dans cette partie du projet.\n", argv[1]);
-        return EXIT_FAILURE;
+    if (strcmp(argv[1], "YEAR_DATA") == 0) {
+        if (main_year(argv[2]) != 0) {
+            return EXIT_FAILURE;
+        }
+        return EXIT_SUCCESS;
+    }
+
+    if (strcmp(argv[1], "AGE_DATA") == 0) {
+        if (main_age_data(argv[2]) != 0) {
+            return EXIT_FAILURE;
+        }
+        return EXIT_SUCCESS;
     }
 
     fprintf(stderr, "Erreur : mode \"%s\" inconnu.\n", argv[1]);
