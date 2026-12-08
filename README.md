@@ -31,24 +31,24 @@ Le programme se lance avec un **mode** et un **fichier CSV**. Chaque mode utilis
 | `AGE_DATA` | Liste chaînée (un maillon par âge) | Pyramide des âges en pourcentages, avec filtres |
 | `CRASH_DATA` | Arbre AVL → liste de véhicules → liste de victimes | Récapitulatif complet d'un accident recherché par année et identifiant |
 
-### 📊 YEAR_DATA : statistiques par année
+### YEAR_DATA : statistiques par année
 - Le tableau contient 20 cases, de 2005 à 2024
 - Un menu permet de consulter autant d'années que souhaité, puis de quitter
 - Pour l'année choisie : nombre d'accidents, puis nombre de victimes indemnes, tuées, blessées graves et blessées légères
 
-### 👥 AGE_DATA : pyramide des âges
+### AGE_DATA : pyramide des âges
 - Un maillon de liste chaînée par âge rencontré dans le fichier
 - Répartition en pourcentage de chaque âge, affichée sous forme de barres
 - Filtres au choix : genre (tous, hommes, femmes) et type d'usager (tous, conducteur, passager, piéton)
 - Exemple : la répartition des âges des femmes piétonnes
 
-### 🌳 CRASH_DATA : recherche d'un accident
+### CRASH_DATA : recherche d'un accident
 - Les accidents sont rangés dans un **arbre AVL** : retrouver un accident parmi plus d'1,3 million demande une vingtaine de comparaisons
 - La clé d'un accident mélange l'année et l'identifiant : l'accident 1 de 2005 a la clé `200500000001`
 - Chaque accident contient la liste de ses véhicules (triée par identifiant) avec leur trajet, et chaque véhicule la liste de ses victimes (type, âge, genre, gravité)
 - Message clair si aucun accident ne correspond à la recherche
 
-### 🛡️ Fiabilité
+### Fiabilité
 - Fichier vérifié pendant la lecture, avec un message d'erreur explicite en cas de problème
 - Erreur d'arguments ou fichier introuvable : message puis arrêt propre (code de retour 1)
 - Mémoire libérée en fin de programme normal
