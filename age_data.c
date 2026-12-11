@@ -168,10 +168,10 @@ int main_age_data(const char *chemin){
         return 1;
     }
     int a, b;
-
+    char c;
     while (1) {
         printf("\nGenre: 0 = tous, 1 = hommes, 2 = femmes, -1 = quitter\n");
-        if (scanf("%d", &a) != 1 ) {
+        if (scanf("%d%c", &a,&c) != 2 || c!='\n') {
             printf("mauvais choix");
             break;
         }
@@ -185,7 +185,8 @@ int main_age_data(const char *chemin){
         }
 
         printf("Type: 0 = tous, 1 = conducteur, 2 = passager, 3 = pieton\n");
-        if (scanf("%d", &b) != 1) {
+        if (scanf("%d%c", &b,&c) != 2 || c!='\n') {
+            printf("mauvais choix");
             break;
         }
         if (b < 0 || b > 3) {
