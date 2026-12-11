@@ -81,7 +81,7 @@ void afficher_annee(stat_year nombre[20]){
     
     int i=annee_choisi-ANNEE_DEBUT;                
     
-      printf("année demandé:%d\n numero d'accidents:%d \n etat victime: ",annee_choisi,nombre[i].nb_accident);
+      printf("année demandé:%d\n nombre d'accidents: %d \n etat victime: \n ",annee_choisi,nombre[i].nb_accident);
 
     printf("nombre blessé grave:%d\n nombre blessé leger:%d\n nombre mort:%d\n nombre indemne:%d\n",nombre[i].SEVERITE.blesse_grave,nombre[i].SEVERITE.blesse_leger,nombre[i].SEVERITE.mort,nombre[i].SEVERITE.indemne);
     
