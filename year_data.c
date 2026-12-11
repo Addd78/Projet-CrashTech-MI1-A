@@ -12,7 +12,7 @@ int temp1,temp2,temp3;
   
     
 if(fgets(ligne,sizeof(ligne),fichier)==NULL){        //lit l'entete et verifie si ce n'est pas vide 
-printf("lecture impossible du fichier");
+printf("lecture impossible du fichier\n");
     return 1;
 }
     
@@ -20,13 +20,13 @@ while(fgets(ligne,sizeof(ligne),fichier)!=NULL){
         int resultat=sscanf(ligne, "%d;%d;%d;%d;%d;%d", &annee_lu,&num_acc,&temp1,&temp2,&temp3,&sever);
 
         if(resultat!=6){                                                //verifie si il n'y a pas au moins une donnée manquante
-            printf("le fichier n'a pas lu toutes les donnees");
+            printf("le fichier n'a pas lu toutes les donnees\n");
             return 1;
         }
 
 
 if(annee_lu<2005||annee_lu>2024){                    //verifie si l'année recherchée est bien dans l'interval demandé
-    printf("année non traité dans ces stats");
+    printf("année non traité dans ces stats\n");
     return 1 ;
 }
 
@@ -34,7 +34,7 @@ if(annee_lu<2005||annee_lu>2024){                    //verifie si l'année reche
 int i=annee_lu-ANNEE_DEBUT;        //calcul pour mettre l'année recherché dans le tableau
 
     if(sever>4||sever<0){
-        printf("erreur pour la severité");
+        printf("erreur pour la severité\n");
         return 1;
     }
 
@@ -68,14 +68,14 @@ if(sever==1){
 void afficher_annee(stat_year nombre[20]){
 
     int annee_choisi;
-    printf("choisir une année a rechercher");
+    printf("choisir une année a rechercher : ");
    if (scanf("%d",&annee_choisi)!=1){
-       printf("l'année choisi n'a pas pu etre lu correctement ");
+       printf("l'année choisi n'a pas pu etre lu correctement\n");
         return ; }
        
 
     if(annee_choisi<2005||annee_choisi>2024){                    //verifie si l'année recherchée est bien dans l'interval demandé
-    printf("année non traité dans ces stats");
+    printf("année non traité dans ces stats\n");
     return ;
 }
     
@@ -83,7 +83,7 @@ void afficher_annee(stat_year nombre[20]){
     
       printf("année demandé:%d\n numero d'accidents:%d \n etat victime: ",annee_choisi,nombre[i].nb_accident);
 
-    printf("nombre blessé grave:%d\n nombre blessé leger:%d\n nombre mort:%d\n nombre indemne:%d",nombre[i].SEVERITE.blesse_grave,nombre[i].SEVERITE.blesse_leger,nombre[i].SEVERITE.mort,nombre[i].SEVERITE.indemne);
+    printf("nombre blessé grave:%d\n nombre blessé leger:%d\n nombre mort:%d\n nombre indemne:%d\n",nombre[i].SEVERITE.blesse_grave,nombre[i].SEVERITE.blesse_leger,nombre[i].SEVERITE.mort,nombre[i].SEVERITE.indemne);
     
 
 }
