@@ -26,7 +26,7 @@ Accident *creer_accident(long long cle)
     Accident *accident = malloc(sizeof(Accident));
 
     if (accident == NULL) {
-        erreur("memoire insuffisante (creation d'un accident)");
+        erreur("erreur (creation d'un accident)");
     }
     accident->cle = cle;
     accident->hauteur = 1;
@@ -85,7 +85,7 @@ Vehicule *ajouter_vehicule(Accident *accident, int id, int trajet)
     Vehicule *courant = accident->vehicules;
 
     if (nouveau == NULL) {
-        erreur("memoire insuffisante (creation d'un vehicule)");
+        erreur("erreur (creation d'un vehicule)");
     }
     nouveau->id = id;
     nouveau->trajet = trajet;
