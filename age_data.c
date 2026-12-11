@@ -152,8 +152,8 @@ void afficherPourcentages(Maillon *tete, int filtreGenre, int filtreType){
 
 
 
-int main_age_data(){
-    FILE *fichier = fopen("cy_crash_tech_small2_shuffled.csv", "r"); // a mettre en parramettre 
+int main_age_data(const char *chemin){
+    FILE *fichier = fopen(chemin, "r");
 
     if (fichier == NULL) {
         printf("Impossible d'ouvrir le fichier.\n");
@@ -169,21 +169,27 @@ int main_age_data(){
     }
     int a, b;
 
-    printf("Genre: 0 = tous, 1 = hommes, 2 = femmes\n");
-    scanf("%d", &a);
-    if (a < 0 || a > 2) {
-        printf("mauvais choix\n");
-        return 1;
-    }
+    while (1) {
+        printf("\nGenre: 0 = tous, 1 = hommes, 2 = femmes, -1 = quitter\n");
+        if (scanf("%d", &a) != 1 || a == -1) {
+            break;
+        }
+        if (a < 0 || a > 2) {
+            printf("mauvais choix\n");
+            continue;
+        }
 
-    printf("Type: 0 = tous, 1 = conducteur, 2 = passager, 3 = pieton\n");
-    scanf("%d", &b);
-    if ( b < 0 || b > 3) {
-        printf("mauvais choix\n");
-        return 1;
-    }
+        printf("Type: 0 = tous, 1 = conducteur, 2 = passager, 3 = pieton\n");
+        if (scanf("%d", &b) != 1) {
+            break;
+        }
+        if (b < 0 || b > 3) {
+            printf("mauvais choix\n");
+            continue;
+        }
 
-    afficherPourcentages(tete, a, b);
+        afficherPourcentages(tete, a, b);
+    }
 
     while (tete != NULL) {
         Maillon *suivant = tete->suivant;
