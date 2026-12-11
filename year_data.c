@@ -35,6 +35,7 @@ int i=annee_lu-ANNEE_DEBUT;        //calcul pour mettre l'année recherché dans
 
     if(sever>4||sever<=0){
         printf("erreur pour la severité");
+        printf("ligne concerné %s",ligne);
         return 1;
     }
 
