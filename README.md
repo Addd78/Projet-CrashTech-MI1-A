@@ -56,30 +56,6 @@ Le programme se lance avec un **mode** et un **fichier CSV**. Chaque mode utilis
 
 ---
 
-## Installation
-
-### Prérequis
-- Un compilateur C : **GCC** (MinGW sous Windows)
-- L'utilitaire **make** (`mingw32-make` avec MinGW)
-
-### Compilation
-
-Récupère le projet, ouvre un terminal à la racine du dossier, puis compile :
-
-```bash
-git clone https://github.com/Addd78/Projet-CrashTech-MI1-A.git
-cd Projet-CrashTech-MI1-A
-make
-```
-
-Sous Windows avec MinGW :
-
-```bash
-mingw32-make
-```
-
-Le Makefile détecte tout seul le système : l'exécutable s'appelle `crashTech` sous Linux et `crashTech.exe` sous Windows.
-
 ### Commandes du Makefile
 
 | Commande | Description |
