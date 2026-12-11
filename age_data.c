@@ -172,7 +172,7 @@ int main_age_data(const char *chemin){
     while (1) {
         printf("\nGenre: 0 = tous, 1 = hommes, 2 = femmes, -1 = quitter\n");
         if (scanf("%d", &a) != 1 ) {
-          printf("mauvais choix");
+            printf("mauvais choix");
             break;
         }
         if (scanf("%d", &a) == -1 ) {
