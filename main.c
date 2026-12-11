@@ -15,7 +15,7 @@ static void afficher(const char *programme)
     fprintf(stderr, "Usage : %s <YEAR_DATA|AGE_DATA|CRASH_DATA> <fichier.csv>\n", programme);
 }
 
-// lance le mode demandé (YEAR_DATA, AGE_DATA ou CRASH_DATA)
+// lance le mode demande (YEAR_DATA, AGE_DATA ou CRASH_DATA)
 int main(int argc, char *argv[])
 {
 #ifdef _WIN32
