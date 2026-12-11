@@ -175,7 +175,7 @@ int main_age_data(const char *chemin){
             printf("mauvais choix\n");
             break;
         }
-        if (scanf("%d", &a) == -1 ) {
+        if (a == -1 ) {
           
             break;
         }
