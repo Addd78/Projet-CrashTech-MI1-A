@@ -186,7 +186,7 @@ int main_age_data(const char *chemin){
 
         printf("Type: 0 = tous, 1 = conducteur, 2 = passager, 3 = pieton\n");
         if (scanf("%d%c", &b,&c) != 2 || c!='\n') {
-            printf("mauvais choix");
+            printf("mauvais choix\n");
             break;
         }
         if (b < 0 || b > 3) {
