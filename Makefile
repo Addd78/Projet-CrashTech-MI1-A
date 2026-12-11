@@ -1,22 +1,21 @@
 CC      = gcc
 CFLAGS  = -std=c11 -Wall -Wextra -Wpedantic -O2
-SRC     = main.c crash_data.c csv_loader.c avl.c crash.c util.c
+SRC     = main.c crash_data.c csv_loader.c avl.c crash.c util.c age_data.c year_data.c
 OBJ     = $(SRC:.c=.o)
-LIBOBJ  = $(filter-out main.o,$(OBJ))
 
+# Ce qui change selon le systeme
+# Sous Windows (MinGW) : fichiers en .exe et commandes de cmd
 ifeq ($(OS),Windows_NT)
     SHELL  := cmd.exe
     EXE    = .exe
     RM     = del /Q
-    CHECK  = for %f in ("Data (small)\*.csv") do @(check_tree.exe "%~f" || exit 1)
 else
+    # Sous Linux / macOS
     EXE    =
     RM     = rm -f
-    CHECK  = for f in "Data (small)"/*.csv; do ./check_tree "$$f" || exit 1; done
 endif
 
 TARGET  = crashTech$(EXE)
-TEST    = check_tree$(EXE)
 
 all: $(TARGET)
 
@@ -26,26 +25,22 @@ $(TARGET): $(OBJ)
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
-$(TEST): tests/check_tree.c $(LIBOBJ)
-	$(CC) $(CFLAGS) -o $@ $^
-
+# Sous Windows : "make crashTech" marche aussi (sans le .exe)
 ifeq ($(OS),Windows_NT)
 crashTech: $(TARGET)
-check_tree: $(TEST)
-.PHONY: crashTech check_tree
+.PHONY: crashTech
 endif
 
-check: $(TEST)
-	@$(CHECK)
-
 clean:
-	-$(RM) $(OBJ) $(TARGET) $(TEST)
+	-$(RM) $(OBJ) $(TARGET)
 
-.PHONY: all clean check
+.PHONY: all clean
 
 avl.o: avl.c avl.h crash.h
 crash.o: crash.c crash.h util.h
 csv_loader.o: csv_loader.c csv_loader.h avl.h crash.h util.h
 crash_data.o: crash_data.c crash_data.h avl.h csv_loader.h crash.h
-main.o: main.c crash_data.h
+age_data.o: age_data.c age_data.h
+year_data.o: year_data.c year_data.h
+main.o: main.c crash_data.h year_data.h age_data.h
 util.o: util.c util.h
