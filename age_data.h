@@ -8,7 +8,7 @@ typedef struct Maillonage{
   int compteur [2][3];
   struct Maillonage *suivant;
 } Maillon;
-int main_age_data();
+int main_age_data(const char *chemin);
 int calculeage(int anneeaccident, int anneenaissance);
 Maillon *rechercherage(Maillon *tete, int agechercher);
 Maillon *ajouterage(Maillon *tete, int age);
