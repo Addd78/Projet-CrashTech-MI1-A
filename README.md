@@ -2,7 +2,7 @@
 
 Programme en C qui analyse un fichier CSV d'accidents de la route (France, 2005 à 2024) depuis le terminal.
 
-## Comment ça fonctionne
+## Fonctionnement
 
 Le programme se lance avec un mode et un fichier CSV. Le fichier contient une ligne par victime. Chaque mode lit le fichier et range les données dans une structure différente.
 
